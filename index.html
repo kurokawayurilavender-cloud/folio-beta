@@ -1561,6 +1561,50 @@ body[data-holiday=christmas]:not(.island) main .grid .card:nth-child(8n+8)::befo
  }
  body[data-holiday]:not(.island) dialog.gift-letter .gift-content{background:linear-gradient(160deg,#f6fffee8,#e1edfada);border-radius:0 0 28px 28px}
 }
+
+/* The built-in record keeps its footprint while the optional cover loads. */
+body:not(.island) dialog.radio-gift .record-sleeve{
+ width:clamp(108px,21vh,174px);aspect-ratio:1;display:grid;place-items:center;
+ margin-top:14px;border-radius:50%;box-shadow:0 10px 22px #041b2399
+}
+body:not(.island) dialog.radio-gift .record-sleeve.cover-ready{
+ border-radius:10px;box-shadow:0 10px 22px #041b2370,0 0 0 1px #fff6
+}
+.radio-gift .record-sleeve.cover-ready .winter-record,.radio-gift .record-sleeve img[hidden]{display:none}
+.radio-gift .record-sleeve .winter-record,.radio-gift .record-sleeve.cover-ready img{display:block;width:100%;height:100%;object-fit:cover}
+body:not(.island) dialog.radio-gift .gift-content{display:flex;flex-direction:column;align-items:center}
+body:not(.island) dialog.radio-gift .gift-content h2{margin:10px auto 6px;max-width:18ch}
+body:not(.island) dialog.radio-gift .gift-content p{margin:0 0 12px}
+.radio-gift .music-slot{width:100%;min-width:0}
+.radio-gift .music-slot:empty,.radio-gift .music-info:empty{display:none}
+body:not(.island) dialog.radio-gift .music-options{margin:6px 0 0;gap:8px;width:100%}
+body:not(.island) dialog.radio-gift .music-options :is(a,button){
+ display:inline-flex;align-items:center;justify-content:center;flex:1 1 132px;min-height:44px;
+ padding:9px 10px;color:#153c35;text-decoration:none;background:#ffffff95;
+ border-radius:24px;box-shadow:var(--pearl);line-height:1.3
+}
+body:not(.island) dialog.radio-gift .music-slot:empty~.music-options a{background:#124638;color:white}
+body:not(.island) dialog.radio-gift .music-info:not(:empty){margin-top:8px}
+body:not(.island) dialog.radio-gift button.present-go.radio-retry{
+ order:3;min-height:38px;margin:5px auto -8px;color:#234239;background:transparent;
+ font-size:13px;font-weight:550;padding:6px 12px;box-shadow:none;text-decoration:underline;text-underline-offset:3px
+}
+body:not(.island) dialog.radio-gift .letter-x{
+ display:grid;place-items:center;padding:0;width:40px;height:40px;font:400 24px/1 system-ui,sans-serif
+}
+body:not(.island) dialog.radio-gift .letter-x:focus:not(:focus-visible){outline:none}
+@media(min-width:760px) and (max-height:720px){
+ body:not(.island) dialog.radio-gift[open]{
+  width:min(710px,93vw);display:grid;grid-template-columns:40% 60%;align-items:stretch
+ }
+ body:not(.island) dialog.radio-gift .gift-art{min-height:244px;height:auto;margin:9px 0 9px 9px}
+ body:not(.island) dialog.radio-gift .gift-content{padding:40px 20px 24px;justify-content:center}
+ body:not(.island) dialog.radio-gift .letter-x{right:auto;left:20px}
+ body:not(.island) dialog.radio-gift .record-sleeve{width:158px}
+}
+@media(max-width:759px) and (max-height:620px){
+ body:not(.island) dialog.radio-gift .record-sleeve{width:clamp(90px,19vh,132px)}
+}
 #course-picker{
  width:min(540px,94vw);max-width:94vw;max-height:94dvh;margin:auto;
  padding:clamp(18px,4vw,30px);overflow:auto;overscroll-behavior:contain;text-align:left;
@@ -1633,6 +1677,59 @@ body[data-holiday=christmas]:not(.island) main .grid .card:nth-child(8n+8)::befo
 @media(max-width:1010px){body:not(.island) .bar nav button{padding-inline:10px}}
 @media(max-width:380px){.beta-brand{gap:4px}#folio-beta{font-size:10px;padding:7px}#folio-beta svg{display:none}body:not(.island) .bar .logo{font-size:21px;margin-left:0}body:not(.island) .bar .edition-key{font-size:12px;padding-inline:5px}}
 @media(prefers-reduced-transparency:reduce){#beta-panel{background:#f3f1ff}}
+
+/* iPadOS WebKit. The lens stays separate from the text and scroll layer. */
+@supports (-webkit-touch-callout: none) {
+  body:not(.island) {
+    --ipad-glint:radial-gradient(ellipse 128px 44px at var(--shine,18%) -4px,#ffffff78,transparent 90%),
+      linear-gradient(122deg,#ffffff29,transparent 28% 76%,#cce5ff2b);
+    --ipad-edge:inset 1px 1.6px 1px #fffffffa,inset -1px -1.3px 1px #ffffffc2,
+      inset 0 4px 7px -4px #fff,inset 0 -4px 7px -5px #31508270,0 0 0 .6px #34557840;
+    --ipad-float:var(--ipad-edge),0 3px 6px -3px #182f5044,0 12px 26px -12px #19345640;
+    --ipad-pane:linear-gradient(135deg,#ffffff4d,#eef6ff22);
+    --ipad-sheet:linear-gradient(145deg,#fbfdff9e,#ecf4ff60);
+    --ipad-filter:blur(3px) saturate(130%) brightness(1.035);
+    --ipad-dialog-filter:blur(18px) saturate(138%) brightness(1.08);
+  }
+  body:not(.island)>header,body:not(.island) main :is(.sa-promo,.bank-tools:has(.rescue-tile)){
+    -webkit-backdrop-filter:var(--ipad-filter);backdrop-filter:var(--ipad-filter);
+    box-shadow:var(--ipad-float)
+  }
+  body:not(.island)>header,body:not(.island) main .bank-tools:has(.rescue-tile){
+    background:var(--ipad-glint),var(--ipad-pane)
+  }
+  body:not(.island)>header.over-content{
+    --ipad-filter:blur(15px) saturate(126%);background-color:#f7fbff63
+  }
+  body:not(.island) main .sa-promo{background:var(--ipad-glint),var(--fest-sa,#85c0ff87)}
+  body:not(.island) main .grid .card:not(:hover),body:not(.island) main :is(.box,.row,.fs-grid article){
+    background:var(--ipad-glint),var(--ipad-pane);box-shadow:var(--ipad-float)
+  }
+  body:not(.island) dialog[open]:not(#transfer,#drawer),
+  body:not(.island) dialog.radio-gift[open]:not(#transfer,#drawer){
+    border:0;border-radius:30px;background:var(--ipad-glint),var(--ipad-sheet);
+    -webkit-backdrop-filter:var(--ipad-dialog-filter);backdrop-filter:var(--ipad-dialog-filter);
+    box-shadow:var(--ipad-edge),0 4px 12px #16284324,0 30px 70px -18px #10264266
+  }
+  body[data-holiday]:not(.island) dialog.gift-letter[open] .gift-content{background:transparent}
+  body:not(.island) dialog[open]:not(#transfer,#drawer)::backdrop,
+  body[data-holiday]:not(.island) dialog.gift-letter[open]:not(#transfer,#drawer)::backdrop{
+    background:#13264036;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)
+  }
+  @media (prefers-reduced-transparency:reduce){
+    body:not(.island){
+      --ipad-pane:linear-gradient(132deg,#fff,#edf5ff);
+      --ipad-sheet:linear-gradient(145deg,#fcfdff,#ecf3ff);
+      --ipad-filter:none;--ipad-dialog-filter:none
+    }
+    body:not(.island)>header.over-content{--ipad-filter:none}
+    body:not(.island) main .sa-promo{background-color:#b4d8ff}
+    body:not(.island) dialog[open]:not(#transfer,#drawer)::backdrop,
+    body[data-holiday]:not(.island) dialog.gift-letter[open]:not(#transfer,#drawer)::backdrop{
+      background:#13264070;-webkit-backdrop-filter:none;backdrop-filter:none
+    }
+  }
+}
 </style></head>
 <body><svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs><symbol id="sym-Settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="sym-Mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol><symbol id="sym-CalendarDays" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></symbol><symbol id="sym-Layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol><symbol id="sym-LibraryBig" viewBox="0 0 24 24"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></symbol><symbol id="sym-BookOpenText" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M16 12h2"/><path d="M16 8h2"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/><path d="M6 12h2"/><path d="M6 8h2"/></symbol><symbol id="sym-NotebookTabs" viewBox="0 0 24 24"><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M15 2v20"/><path d="M15 7h5"/><path d="M15 12h5"/><path d="M15 17h5"/></symbol><symbol id="sym-Zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol><symbol id="sym-Boxes" viewBox="0 0 24 24"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"/><path d="m7 16.5-4.74-2.85"/><path d="m7 16.5 5-3"/><path d="M7 16.5v5.17"/><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"/><path d="m17 16.5-5-3"/><path d="m17 16.5 4.74-2.85"/><path d="M17 16.5v5.17"/><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"/><path d="M12 8 7.26 5.15"/><path d="m12 8 4.74-2.85"/><path d="M12 13.5V8"/></symbol><symbol id="sym-ListChecks" viewBox="0 0 24 24"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></symbol><symbol id="sym-Archive" viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></symbol><symbol id="sym-Map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></symbol><symbol id="sym-Compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></symbol><symbol id="sym-ChartNoAxesCombined" viewBox="0 0 24 24"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></symbol><symbol id="sym-Clock3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></symbol><symbol id="sym-Flame" viewBox="0 0 24 24"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></symbol><symbol id="sym-ChevronRight" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol><symbol id="sym-ChevronLeft" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol><symbol id="sym-ChevronsRight" viewBox="0 0 24 24"><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></symbol><symbol id="sym-ChevronsLeft" viewBox="0 0 24 24"><path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/></symbol><symbol id="sym-ArrowRight" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="sym-ArrowLeft" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol><symbol id="sym-House" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="sym-PanelTopOpen" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="m15 14-3 3-3-3"/></symbol><symbol id="sym-ArrowUpRight" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol><symbol id="sym-Command" viewBox="0 0 24 24"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></symbol><symbol id="sym-AudioLines" viewBox="0 0 24 24"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></symbol><symbol id="sym-RotateCcw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="sym-Headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol><symbol id="sym-FileText" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol><symbol id="sym-Info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol><symbol id="sym-Signal" viewBox="0 0 24 24"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 4v16"/></symbol><symbol id="sym-ScanLine" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></symbol><symbol id="sym-Crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/></symbol><symbol id="sym-Target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="sym-FolderOpen" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol><symbol id="sym-BookOpen" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol><symbol id="sym-SquareStack" viewBox="0 0 24 24"><path d="M4 10c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h4c1.1 0 2 .9 2 2"/><path d="M10 16c-1.1 0-2-.9-2-2v-4c0-1.1.9-2 2-2h4c1.1 0 2 .9 2 2"/><rect width="8" height="8" x="14" y="14" rx="2"/></symbol><symbol id="sym-Fingerprint" viewBox="0 0 24 24"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></symbol><symbol id="sym-CircleCheck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="sym-X" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="sym-Menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol><symbol id="sym-Search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol><symbol id="sym-Hexagon" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></symbol><symbol id="sym-Telescope" viewBox="0 0 24 24"><path d="m10.065 12.493-6.18 1.318a.934.934 0 0 1-1.108-.702l-.537-2.15a1.07 1.07 0 0 1 .691-1.265l13.504-4.44"/><path d="m13.56 11.747 4.332-.924"/><path d="m16 21-3.105-6.21"/><path d="M16.485 5.94a2 2 0 0 1 1.455-2.425l1.09-.272a1 1 0 0 1 1.212.727l1.515 6.06a1 1 0 0 1-.727 1.213l-1.09.272a2 2 0 0 1-2.425-1.455z"/><path d="m6.158 8.633 1.114 4.456"/><path d="m8 21 3.105-6.21"/><circle cx="12" cy="13" r="2"/></symbol><symbol id="sym-GraduationCap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol><symbol id="sym-CircleHelp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol><symbol id="sym-Laptop" viewBox="0 0 24 24"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/></symbol><symbol id="sym-Atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"/><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"/></symbol><symbol id="sym-Calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></symbol><symbol id="sym-BookA" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="m8 13 4-7 4 7"/><path d="M9.1 11h5.7"/></symbol><symbol id="sym-FlaskConical" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></symbol><symbol id="sym-Languages" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol><symbol id="sym-ReceiptText" viewBox="0 0 24 24"><path d="M13 16H8"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></symbol><symbol id="sym-Sigma" viewBox="0 0 24 24"><path d="M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2"/></symbol><symbol id="sym-Radio" viewBox="0 0 24 24"><path d="M16.247 7.761a6 6 0 0 1 0 8.478"/><path d="M19.075 4.933a10 10 0 0 1 0 14.134"/><path d="M4.925 19.067a10 10 0 0 1 0-14.134"/><path d="M7.753 16.239a6 6 0 0 1 0-8.478"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="sym-TowerControl" viewBox="0 0 24 24"><path d="M18.2 12.27 20 6H4l1.8 6.27a1 1 0 0 0 .95.73h10.5a1 1 0 0 0 .96-.73Z"/><path d="M8 13v9"/><path d="M16 22v-9"/><path d="m9 6 1 7"/><path d="m15 6-1 7"/><path d="M12 6V2"/><path d="M13 2h-2"/></symbol><symbol id="sym-Pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol><symbol id="sym-BadgeCheck" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="sym-Octagon" viewBox="0 0 24 24"><path d="M2.586 16.726A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2h6.624a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586z"/></symbol><symbol id="sym-AlertTriangle" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol></defs></svg><!-- ISC License
 
@@ -3653,7 +3750,7 @@ async function sendReview(ev){
     status.textContent='Choose a rating or write a comment first.'
     return
   }
-  const message=['Folio Beta · eef14c8',rating?rating+' / 5':'',note].filter(Boolean).join('\n')
+  const message=['Folio Beta · e2ae2f9',rating?rating+' / 5':'',note].filter(Boolean).join('\n')
   try{
     await navigator.clipboard.writeText(message)
     status.textContent='Copied! Paste it into the beta group chat.'
@@ -3955,16 +4052,17 @@ function christmasRadio(popup,track,editor,source=''){
     clear()
     const token=version
     const current=()=>version===token
-    play.hidden=false
+    play.hidden=true
     play.disabled=true
-    play.textContent='Loading Spotify…'
-    info.textContent=note
+    info.textContent=''
     function unavailable(){
       if(!current())return
       clear()
       play.disabled=false
+      play.hidden=false
       play.textContent='Retry Spotify'
-      info.textContent='Spotify could not load. Retry or choose a local audio file.'
+      play.classList?.add('radio-retry')
+      info.textContent=''
     }
     function connect(api){
       if(!current())return
@@ -3978,6 +4076,9 @@ function christmasRadio(popup,track,editor,source=''){
             if(!current())return
             clearTimeout(timeout)
             ready=true
+            play.classList?.remove('radio-retry')
+            play.hidden=false
+            info.textContent=note
             play.disabled=false
             play.textContent='▶ Play'
             resume()
@@ -4004,7 +4105,7 @@ function christmasRadio(popup,track,editor,source=''){
       info.textContent='Editor preview · Use the student view to test automatic playback.'
       return
     }
-    timeout=setTimeout(unavailable,12000)
+    timeout=setTimeout(unavailable,6500)
     if(window.folioSpotifyApi)return connect(window.folioSpotifyApi)
     const script=document.createElement('script')
     window.onSpotifyIframeApiReady=api=>{
@@ -4087,7 +4188,22 @@ function startHolidays(site,preview){
     if(radio){radio.clear();radio=null}
     const img='glow'
     const track='0bYg9bo50gSsH3LtXe2SQn'
-    const cover='<a class="record-sleeve" target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/'+track+'" aria-label="Merry Christmas by Mariah Carey on Spotify"><img width="300" height="300" alt="Mariah Carey · Merry Christmas" src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02c0862332847213b151ffab31"><span hidden>Merry Christmas<br>Open on Spotify ↗</span></a>'
+    const cover=`<div class="record-sleeve">
+      <svg class="winter-record" viewBox="0 0 180 180" aria-hidden="true">
+        <defs>
+          <linearGradient id="vinyl" x2="1" y2="1"><stop stop-color="#0a161d"/><stop offset=".27" stop-color="#485664"/><stop offset=".49" stop-color="#121920"/><stop offset=".64" stop-color="#080e12"/><stop offset=".87" stop-color="#465764"/><stop offset="1" stop-color="#131b24"/></linearGradient>
+          <path id="holly-leaf" d="M0 0Q-8-4-15-1Q-16-9-28-11Q-20-16-23-23Q-10-20-4-26Q-6-16 3-13Z"/>
+        </defs>
+        <circle cx="90" cy="90" r="88" fill="url(#vinyl)" stroke="#bed5c4"/>
+        <g fill="none" stroke="#c4e2da" stroke-opacity=".23" stroke-width=".8">${Array.from({length:13},(_,i)=>'<circle cx="90" cy="90" r="'+(42+i*3.4)+'"/>').join('')}</g>
+        <circle cx="90" cy="90" r="38" fill="#ab2934" stroke="#efc678" stroke-width="2"/>
+        <path fill="#ffe8ac" d="M90 58l4 22 15-9-9 15 22 4-22 4 9 15-15-9-4 22-4-22-15 9 9-15-22-4 22-4-9-15 15 9z"/>
+        <circle cx="90" cy="90" r="5" fill="#16262b"/>
+        <g transform="translate(33 145)" stroke="#cde6bd" stroke-width="1.3"><use href="#holly-leaf" fill="#45876b"/><use href="#holly-leaf" fill="#22674f" transform="rotate(110)"/><use href="#holly-leaf" fill="#559170" transform="rotate(-90)"/></g>
+        <g fill="#e45146" stroke="#ffd591"><circle cx="28" cy="143" r="6"/><circle cx="39" cy="142" r="6"/><circle cx="34" cy="152" r="6"/></g>
+      </svg>
+      <img hidden width="300" height="300" alt="Mariah Carey · Merry Christmas" src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02c0862332847213b151ffab31">
+    </div>`
     const lights=Array.from({length:12},(_,i)=>`<i style="--j:${i}"></i>`).join('')
     const snow=Array.from({length:34},(_,i)=>`<i style="left:${i*79%100}%;animation-delay:-${i*37%71/10}s;animation-duration:${4+i%5}s"></i>`).join('')
     popup.setAttribute('aria-label',winter?'All I Want for Christmas Is You':'Midnight mail')
@@ -4098,16 +4214,19 @@ function startHolidays(site,preview){
       </div><div class="gift-content">
       <small>FOLIO &nbsp; / &nbsp; ${winter?'NORTH POLE RADIO':'MIDNIGHT MAIL'}</small>
       <h2>${winter?'All I Want for Christmas Is You':'Happy '+nextYear+'!'}</h2>
-      ${winter?`<p>Mariah Carey</p><div class="music-slot"></div><button class="present-go" disabled>Loading Spotify…</button>
+      ${winter?`<p>Mariah Carey</p><div class="music-slot"></div><button class="present-go" hidden>Play</button>
         <div class="music-options"><a target="_blank" rel="noopener noreferrer" href="https://y.qq.com/n/ryqq/search?w=Mariah%20Carey%20All%20I%20Want%20for%20Christmas%20Is%20You">Find on QQ Music ↗</a><button class="local-song">Play a local file</button><input type="file" accept="audio/*" hidden></div>
-        <small class="music-info"></small>`:`<p lang="zh-CN">即使迎接新的一年，也要认真学习！！</p>`}</div>`
+        <small class="music-info" role="status"></small>`:`<p lang="zh-CN">即使迎接新的一年，也要认真学习！！</p>`}</div>`
     popup.querySelector('.letter-x').onclick=closeGift
     if(!popup.open)popup.showModal()
     if(winter){
       const art=popup.querySelector('.record-sleeve img')
-      const unavailable=()=>{art.nextElementSibling.hidden=false;art.remove()}
-      art.onerror=unavailable
-      if(art.complete&&!art.naturalWidth)unavailable()
+      art.onload=()=>{
+        if(!art.naturalWidth)return
+        art.hidden=false
+        art.parentElement.classList.add('cover-ready')
+      }
+      if(art.complete)art.onload()
       radio=christmasRadio(popup,track,preview,christmasMP3)
     }
     if(!preview&&!forced)try{betaStorage.setItem(key(),'open')}catch{}
@@ -4875,14 +4994,14 @@ function enableGlassNavigation(){
   // The glass highlights react to local pointer position. No animation loop
   // runs while reading, and touch scrolling never gets intercepted.
   let frame=0,lit
-  const surface='header,.sa-promo,.bank-tools,dialog[open]'
+  const surface='header,.sa-promo,.bank-tools,.grid .card,dialog[open]'
   function clearHighlight(){
     cancelAnimationFrame(frame)
     lit?.style.removeProperty('--shine')
     lit=null
   }
-  document.addEventListener('pointermove',event=>{
-    if(!motion.matches||event.pointerType==='touch')return
+  function highlight(event){
+    if(!motion.matches||document.body.classList.contains('island'))return
     const el=event.target.closest?.(surface)
     if(lit!==el)clearHighlight()
     if(!el)return
@@ -4892,6 +5011,15 @@ function enableGlassNavigation(){
       const rect=el.getBoundingClientRect()
       el.style.setProperty('--shine',Math.round(event.clientX-rect.left)+'px')
     })
+  }
+  document.addEventListener('pointermove',event=>{
+    if(event.pointerType!=='touch')highlight(event)
+  },{passive:true})
+  document.addEventListener('pointerdown',event=>{
+    if(event.isPrimary&&event.pointerType==='touch')highlight(event)
+  },{passive:true})
+  for(const type of ['pointerup','pointercancel'])document.addEventListener(type,event=>{
+    if(event.pointerType==='touch')clearHighlight()
   },{passive:true})
   document.addEventListener('pointerleave',clearHighlight)
   new ResizeObserver(align).observe(nav)
@@ -4943,6 +5071,9 @@ function enableLensDrag(nav){
 // A rounded lens samples the backdrop inwards near the rim. The displacement
 // lives on the backdrop only, never on the button labels or dialog text.
 function installRefraction(){
+  // iPadOS can parse url() without rendering the displacement on a backdrop.
+  // Use the CSS lens there, including when Safari requests a desktop site.
+  if(window.CSS?.supports('-webkit-touch-callout','none'))return
   if(!window.CSS?.supports('backdrop-filter','url("#sample")')||!window.ResizeObserver)return
   const reduced=matchMedia('(prefers-reduced-transparency: reduce)')
   const NS='http://www.w3.org/2000/svg'
