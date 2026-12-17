@@ -737,7 +737,7 @@ body[data-holiday=christmas]:not(.island) .logo circle{visibility:hidden}
 .radio-gift .music-slot:not(:empty)+.present-go{margin-top:8px;padding:7px 20px}
 .radio-gift .present-go[hidden]{display:none}
 .radio-gift .present-go:disabled{opacity:.65;cursor:wait}
-.bank-tools:has(.rescue-tile){grid-template-columns:repeat(3,minmax(0,1fr))}
+.bank-tools.has-rescue{grid-template-columns:repeat(3,minmax(0,1fr))}
 .bank-tools button.rescue-tile{background:#ffeadf;border-color:#f3d6c8}
 .rescue-tile b span{color:#bb4c2a;margin-left:3px}
 .rescue-wrap{max-width:740px;margin:0 auto;overflow-wrap:anywhere}
@@ -767,7 +767,7 @@ body[data-holiday=christmas]:not(.island) .logo circle{visibility:hidden}
 .rescue-plan summary{cursor:pointer;font-weight:600;padding:9px 0}
 .rescue-slot{display:grid;grid-template-columns:auto 1fr auto;gap:16px;border-top:1px solid var(--line);padding:12px 0;font-size:14px}
 .rescue-plan .rescue-actions:last-child{margin:10px 0 0}
-@media(max-width:690px){.bank-tools:has(.rescue-tile){grid-template-columns:repeat(2,minmax(0,1fr))}.bank-tools .rescue-tile{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}.rescue-fields{grid-template-columns:1fr}.rescue-wrap h1{font-size:28px}.rescue-wrap .line{flex-wrap:wrap;gap:12px}}
+@media(max-width:690px){.bank-tools.has-rescue{grid-template-columns:repeat(2,minmax(0,1fr))}.bank-tools .rescue-tile{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}.rescue-fields{grid-template-columns:1fr}.rescue-wrap h1{font-size:28px}.rescue-wrap .line{flex-wrap:wrap;gap:12px}}
 body.island .rescue-wrap .box{border-radius:0}
 body.island .rescue-estimate{background:#dff5fb;color:#102e3a;border-radius:0}
 /* Student dashboard */
@@ -781,7 +781,7 @@ body:not(.island) .hero h1{margin:0 0 12px;letter-spacing:-.048em;line-height:1.
 body:not(.island) .hero .stats{font-size:var(--regular);margin:0 0 25px;gap:6px}
 body:not(.island) .hero .primary{font-size:var(--regular);padding:13px 21px}
 body:not(.island) .hero{border-radius:22px;padding:35px 4%}
-body:not(.island) .bank-tools:has(.rescue-tile){display:grid;gap:0;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px;background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+body:not(.island) .bank-tools.has-rescue{display:grid;gap:0;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px;background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden}
 body:not(.island) .bank-tools button{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;align-content:center;gap:2px 15px;position:relative;padding:21px 24px;background:none;border:none;border-radius:0;color:var(--ink);transition:background-color .16s ease-out}
 body:not(.island) .bank-tools button+button::before{content:'';position:absolute;left:0;top:23%;height:54%;width:1px;background:var(--line)}
 body:not(.island) .bank-tools button:hover{background:#f6f5f0}
@@ -811,7 +811,7 @@ body:not(.island):has(main>.topline) button{transition:background-color .16s eas
 @media(max-width:760px){
  body:not(.island):has(main>.topline){--small:13px;--regular:14px;--heading:17px}
  body:not(.island) main:has(>.topline){padding-top:20px}
- body:not(.island) .bank-tools:has(.rescue-tile){grid-template-columns:1fr;gap:0;margin-top:12px}
+ body:not(.island) .bank-tools.has-rescue{grid-template-columns:1fr;gap:0;margin-top:12px}
  body:not(.island) .bank-tools button{grid-column:1;grid-template-columns:26px auto 1fr;gap:10px;padding:15px 16px}
  body:not(.island) .bank-tools svg{grid-row:1}
  body:not(.island) .bank-tools button+button::before{top:0;left:16px;right:16px;height:1px;width:auto}
@@ -910,7 +910,7 @@ body:not(.island) .bar :is(.settings,.edition-key):hover{background:#ffffff63}
 body:not(.island) .bar .settings svg{width:18px;height:18px}
 body:not(.island) .hero{box-shadow:inset 0 1px 1px #ffffffcd,0 2px 4px #59330f08,0 12px 26px -12px #423b5730}
 body:not(.island) .hero .primary{box-shadow:inset 0 1px #ffffff30,0 2px 5px #4929120d}
-body:not(.island) .sa-promo,body:not(.island) .bank-tools:has(.rescue-tile){position:relative;box-shadow:var(--rim);border:0;border-radius:22px}
+body:not(.island) .sa-promo,body:not(.island) .bank-tools.has-rescue{position:relative;box-shadow:var(--rim);border:0;border-radius:22px}
 body:not(.island) .topline .muted,body:not(.island) .bank-tools small,body:not(.island) main>h1+.muted,body:not(.island) main>.wrap>h1+.muted{color:#384860}
 body:not(.island) .sa-promo{color:#102e56;background:#93c9ff}
 body:not(.island) .sa-promo:is(:hover,:focus-visible){background-color:#80baf8}
@@ -947,7 +947,7 @@ body:not(.island) .bar nav[data-lens]::before{
 }
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
  @media not all and (prefers-reduced-transparency:reduce){
-  body:not(.island)>header,body:not(.island) .sa-promo,body:not(.island) .bank-tools:has(.rescue-tile){
+  body:not(.island)>header,body:not(.island) .sa-promo,body:not(.island) .bank-tools.has-rescue{
    -webkit-backdrop-filter:var(--lens);backdrop-filter:var(--bend,) var(--lens);background-image:var(--specular)
   }
   body:not(.island)>header{
@@ -969,7 +969,7 @@ body:not(.island) .bar nav[data-lens]::before{
    background-image:var(--specular),linear-gradient(116deg,#d8f4ff42,#71b4ff38 68%,#67cfff38);
    box-shadow:inset .7px 1.8px 1px #ffffffe3,inset -.5px -1px 1px #ffffff8c,inset 0 -3px 4px -2px #14337a40,0 2px 5px #0b2a611c,0 9px 20px -8px #1246ab43
   }
-  body:not(.island) .bank-tools:has(.rescue-tile){background-color:#ffffff22;box-shadow:var(--tile-shadow)}
+  body:not(.island) .bank-tools.has-rescue{background-color:#ffffff22;box-shadow:var(--tile-shadow)}
   body:not(.island) .bank-tools button+button:before{background:#1b385548}
   body:not(.island) .bank-tools button:hover{background:#ffffff56}
   body:not(.island) main .grid .card:not(:hover){background:var(--tile-fill)}
@@ -994,7 +994,7 @@ body:not(.island) .bar nav[data-lens]::before{
   }
   body:not(.island) dialog :is(.event-close,.soft),body:not(.island) #release-log button{background:#fff9;box-shadow:var(--pearl);border:0}
   body:not(.island) #release-log .line{background:#f3f7fc}
-  body:not(.island)>header::after,body:not(.island) .sa-promo::after,body:not(.island) .bank-tools:has(.rescue-tile)::after{
+  body:not(.island)>header::after,body:not(.island) .sa-promo::after,body:not(.island) .bank-tools.has-rescue::after{
    content:'';position:absolute;pointer-events:none;inset:0;border-radius:inherit;padding:1.7px;background:var(--optics);
    -webkit-mask:linear-gradient(black 0 0) content-box,linear-gradient(black 0 0);
    mask:linear-gradient(black 0 0) content-box,linear-gradient(black 0 0);
@@ -1295,10 +1295,10 @@ body.island .dispatch .sa-copy{overflow:hidden;white-space:nowrap;text-overflow:
 
 /* Use the seal's 46% of the Terminal area for the active operation. */
 .lobby .terminal-op[hidden]{display:none}
-.lobby .terminalBand:has(.terminal-op:not([hidden])){grid-template-columns:31% minmax(0,1fr) 31.74%}
-.lobby .terminal:has(+ .terminal-op:not([hidden])) :is(.seal,.terminalGo){display:none}
-.lobby .terminal:has(+ .terminal-op:not([hidden])) .unit{max-width:95%}
-.lobby .terminal:has(+ .terminal-op:not([hidden])):before{width:100%}
+.lobby .terminalBand.has-operation{grid-template-columns:31% minmax(0,1fr) 31.74%}
+.lobby .terminalBand.has-operation .terminal :is(.seal,.terminalGo){display:none}
+.lobby .terminalBand.has-operation .terminal .unit{max-width:95%}
+.lobby .terminalBand.has-operation .terminal:before{width:100%}
 .lobby .console .terminal-op:not([hidden]){
  margin:.85em 0 1em;min-width:0;padding:.45em .55em .55em .73em;
  display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;white-space:nowrap;
@@ -1434,7 +1434,7 @@ body[data-holiday=christmas]:not(.island){
  --rim:inset .7px 1.1px 1px #ffffff9e,inset -.5px -.8px .9px #ffffff65,inset 0 -3px 6px -3px #3657851f,0 0 0 .5px #25395418,0 2px 4px -1px #17335112,0 10px 24px -9px #1c385e38;
  --tile-shadow:inset .6px 1.15px 1px #ffffffa8,inset -.5px -.8px .8px #ffffff78,0 0 0 1px #213c6426,0 2px 4px -1px #1b34591c,0 8px 18px -8px #15396239;
 }
-body[data-holiday=christmas]:not(.island) :is(header,.sa-promo,.bank-tools:has(.rescue-tile))::after{opacity:.52}
+body[data-holiday=christmas]:not(.island) :is(header,.sa-promo,.bank-tools.has-rescue)::after{opacity:.52}
 body[data-holiday=christmas]:not(.island) main .hero::after{opacity:.28}
 body[data-holiday=christmas]:not(.island) main .sa-promo{box-shadow:var(--tile-shadow)}
 body[data-holiday=christmas]:not(.island) dialog.radio-gift:not(#transfer,#drawer){
@@ -1512,7 +1512,7 @@ body[data-holiday=christmas]:not(.island){
  --dune:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%2032%22%20preserveAspectRatio%3D%22none%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22snow%22%20x2%3D%220%22%20y2%3D%221%22%20gradientUnits%3D%22userSpaceOnUse%22%20gradientTransform%3D%22scale(1%2029)%22%3E%20%3Cstop%20stop-color%3D%22%23fff%22%2F%3E%20%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23fbffff%22%2F%3E%20%3Cstop%20offset%3D%22.76%22%20stop-color%3D%22%23e3f5ff%22%2F%3E%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a0ccdf%22%2F%3E%20%3C%2FlinearGradient%3E%20%3C%2Fdefs%3E%3Cg%20id%3D%22dune%22%3E%20%3Cpath%20fill%3D%22url(%23snow)%22%20d%3D%22M4%2018C26%2014%2067%2019%2086%2013C125%20-1%20145%208%20164%2011C183%2015%20191%2010%20219%2015C247%2020%20234%2023%20216%2022C195%2020%20179%2026%20162%2024C147%2023%20135%2021%20118%2026C92%2033%2080%2021%2051%2022C31%2023%200%2023%204%2018Z%22%2F%3E%20%3Cpath%20fill%3D%22white%22%20d%3D%22M73%2017Q113%203%20145%2011C123%209%20105%2021%2073%2017Z%22%2F%3E%20%3C%2Fg%3E%3C%2Fsvg%3E")
 }
 body[data-holiday=christmas]:not(.island) main :is(.wrap>.box,.fs-special){position:relative}
-body[data-holiday=christmas]:not(.island) :where(dialog[open],main .wrap>.box,main .sa-promo,main .fs-special,main .bank-tools:has(.rescue-tile),main .grid .card)::before{
+body[data-holiday=christmas]:not(.island) :where(dialog[open],main .wrap>.box,main .sa-promo,main .fs-special,main .bank-tools.has-rescue,main .grid .card)::before{
  content:"";pointer-events:none;position:absolute;inset:-15px 6px auto;height:32px;z-index:3;
  background:var(--slope) left top / min(56%,290px) 30px no-repeat,
             var(--wisps) 93% 5px / min(25%,144px) 21px no-repeat;
@@ -1532,7 +1532,7 @@ body[data-holiday=christmas]:not(.island) main .sa-promo::before{
 body[data-holiday=christmas]:not(.island) main .fs-special::before{
  background:var(--pillow) 8% 2px / min(31%,152px) 24px no-repeat
 }
-body[data-holiday=christmas]:not(.island) main .bank-tools:has(.rescue-tile)::before{
+body[data-holiday=christmas]:not(.island) main .bank-tools.has-rescue::before{
  top:-5px;background:var(--wisps) 34% top / min(53%,220px) 19px no-repeat
 }
 body[data-holiday=christmas]:not(.island) main .grid .card::before{
@@ -1696,11 +1696,11 @@ body:not(.island) #fbstatus:not(:empty){background:var(--control-glass);color:#2
 /* Keep the light near the rim. Only the dialog filters the content below it. */
 body:not(.island){
  --clear-pane:linear-gradient(135deg,#ffffff35,#ffffff0a 30% 70%,#eef6ff24);
- --clear-sheet:linear-gradient(145deg,#ffffff75,#f9fcff2b 35% 65%,#eff5ff54);
+ --clear-sheet:linear-gradient(145deg,#ffffff58,#f9fcff15 32% 68%,#eff5ff40);
  --control-glass:linear-gradient(140deg,#ffffff59,#ffffff21 45% 70%,#ffffff3b);
  --action-glass:linear-gradient(135deg,#ddcaff80,#bca3ff44 36% 70%,#c8d5ff7a);
  --tile-fill:var(--glass-light),var(--clear-pane);
- --sheet-filter:blur(3.5px) saturate(128%) brightness(1.06)
+ --sheet-filter:blur(6px) saturate(116%) brightness(1.02)
 }
 body:not(.island) dialog[open]:not(#transfer,#drawer){
  background:var(--specular),var(--clear-sheet);
@@ -1720,8 +1720,8 @@ body:not(.island)>header.over-content{
 }
 body:not(.island) #release-log .line{background:#edf4ff55;-webkit-backdrop-filter:none;backdrop-filter:none}
 
-/* iPadOS WebKit. The lens stays separate from the text and scroll layer. */
-@supports (-webkit-touch-callout: none) {
+/* Touch devices keep the lens separate from the text and scroll layer. */
+@media (any-pointer:coarse), (hover:none) {
   body:not(.island) {
     --ipad-glint:radial-gradient(ellipse 128px 44px at var(--shine,18%) -4px,#ffffff78,transparent 90%),
       linear-gradient(122deg,#ffffff29,transparent 28% 76%,#cce5ff2b);
@@ -1730,18 +1730,18 @@ body:not(.island) #release-log .line{background:#edf4ff55;-webkit-backdrop-filte
     --ipad-float:var(--ipad-edge),0 3px 6px -3px #182f5044,0 12px 26px -12px #19345640;
     --ipad-filter:saturate(123%) brightness(1.025);
   }
-  body:not(.island)>header,body:not(.island) main :is(.sa-promo,.bank-tools:has(.rescue-tile)){
+  body:not(.island)>header,body:not(.island) main :is(.sa-promo,.bank-tools.has-rescue){
     -webkit-backdrop-filter:var(--ipad-filter);backdrop-filter:var(--ipad-filter);
     box-shadow:var(--ipad-float)
   }
-  body:not(.island)>header,body:not(.island) main .bank-tools:has(.rescue-tile){
+  body:not(.island)>header,body:not(.island) main .bank-tools.has-rescue{
     background:var(--ipad-glint),var(--clear-pane)
   }
   body:not(.island)>header.over-content{
     --ipad-filter:blur(4px) saturate(126%);background-color:#f7fbff2b
   }
   body:not(.island) main .sa-promo{background:var(--ipad-glint),var(--fest-sa,#85c0ff87)}
-  body:not(.island) #feedback-section .panel,body:not(.island) main .grid .card:not(:hover),body:not(.island) main :is(.box,.row,.fs-grid article){
+  body:not(.island) #feedback-section .panel,body:not(.island) main .grid .card,body:not(.island) main :is(.box,.row,.fs-grid article){
     background:var(--ipad-glint),var(--clear-pane);box-shadow:var(--ipad-float)
   }
   body:not(.island) dialog[open]:not(#transfer,#drawer),
@@ -1780,6 +1780,7 @@ body:not(.island) #release-log .line{background:#edf4ff55;-webkit-backdrop-filte
 #glass-switch[aria-checked=true] span::before{transform:translateX(19px)}
 @media(prefers-reduced-motion:no-preference){#glass-switch span::before{transition:transform .16s ease-out}}
 #glass-status{display:block;color:#44325d;font-size:13px;margin:9px 5px 0}
+.glass-rim{display:none}
 body.liquid-active [data-glass-pane]{isolation:isolate}
 body.liquid-active :is(main,#feedback-section) [data-glass-pane]{position:relative}
 body.liquid-active [data-glass-pane]>.glass-rim{
@@ -1799,14 +1800,91 @@ body.liquid-active dialog[open][data-glass-pane]>.glass-rim{opacity:.86}
   --specular:var(--glass-light),radial-gradient(ellipse 145px 30px at var(--shine,14%) 0%,#ffffff26,transparent);
  }
  body:not(.island)>header:not(.over-content),
- body:not(.island) main .bank-tools:has(.rescue-tile){background-color:transparent}
- body:not(.island) main .grid .card:hover{background:var(--tile-fill),#ffffff19}
- body:not(.island) main .row:hover{background-color:#ffffff19}
- body:not(.island) main .sa-promo{
-  background:var(--specular),linear-gradient(116deg,#add9ff83,#81bfff40 35% 65%,#80ceff77)
+ body:not(.island) main .bank-tools.has-rescue{background-color:transparent}
+ /* Touch browsers may keep :hover after a tap. Paint the glass in every
+    state, even before the optional WebGL reflection has attached. */
+ body:not(.island)>header,body:not(.island) main .bank-tools.has-rescue{
+  background:var(--specular),var(--clear-pane)
  }
+ body:not(.island) main .grid .card,body:not(.island) main button.row{
+  -webkit-appearance:none;appearance:none;background:var(--tile-fill);
+  -webkit-backdrop-filter:saturate(112%);backdrop-filter:saturate(112%)
+ }
+ body:not(.island) main .grid .card:is(:hover,:focus-visible,:active){
+  background:var(--tile-fill),#ffffff19
+ }
+ body:not(.island) main .row:hover{background-color:#ffffff19}
+ body:not(.island) main .sa-strip .sa-promo{
+  -webkit-appearance:none;appearance:none;
+  background:var(--specular),var(--fest-sa,linear-gradient(116deg,#add9ff73,#81bfff29 35% 65%,#80ceff6b));
+  -webkit-backdrop-filter:saturate(118%);backdrop-filter:var(--bend,) saturate(118%)
+ }
+ body:not(.island) main .sa-strip .sa-promo:is(:hover,:active,:focus-visible){background-color:#ffffff18}
+ body:not(.island) main .sa-date{background:var(--control-glass),#f2faff66}
  body[data-holiday=christmas]:not(.island) main .sa-promo{--fest-sa:linear-gradient(115deg,#89c5b480,#89c5b43d 35% 65%,#89c5b480)}
  body[data-holiday=newyear]:not(.island) main .sa-promo{--fest-sa:linear-gradient(115deg,#9d9cf080,#9d9cf03d 35% 65%,#9d9cf080)}
+}
+
+/* Keep the tint on the surface and soften the page behind the text. */
+@media not all and (prefers-reduced-transparency:reduce){
+ body:not(.island) dialog[open]:not(#transfer,#drawer){
+  color:#101d30
+ }
+ body:not(.island) dialog[open]:not(#transfer,#drawer) :is(.muted,small,.usage-caption,.course-note,.beta-id-guide){
+  color:#24374c;opacity:1;font-weight:500
+ }
+ body:not(.island) dialog#course-picker[open]{
+  --clear-sheet:linear-gradient(145deg,#fff5,#f9fcff0c 32% 68%,#eff5ff33)
+ }
+ /* Editing subjects opens over Settings. Keep its draft, but avoid a
+    second visible page of text and a second layer of dimming. */
+ body:not(.island)>dialog.behind-picker[open]{opacity:0}
+ body:not(.island)>dialog.behind-picker[open]:not(#transfer,#drawer)::backdrop{
+  background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none
+ }
+ body:not(.island) dialog.event-dialog[open] .op-pick,
+ body:not(.island) dialog[open] #edit-courses,
+ body:not(.island) main .sa-round-tools{
+  background:var(--control-glass);color:#14263d;box-shadow:var(--pearl)
+ }
+ body:not(.island) dialog[open] #edit-courses{
+  border:0;border-radius:14px;padding-inline:10px
+ }
+ body:not(.island) dialog.event-dialog[open] .op-pick:is(:hover,:active,:focus-visible){
+  background:var(--control-glass),#88c5ff40
+ }
+ body:not(.island) dialog#course-picker .course-options label{
+  background:var(--control-glass);color:#11243b;box-shadow:var(--pearl)
+ }
+ body:not(.island) dialog#course-picker .course-options label.course-selected{
+  background:var(--control-glass),#ffcf4f60;
+  box-shadow:inset 0 0 0 1.2px #95630f9e,0 2px 5px #51360c12
+ }
+ body:not(.island) dialog#course-picker select{
+  background-color:#ffffff42;color:#14263d;box-shadow:var(--pearl)
+ }
+ body:not(.island) dialog#course-picker .primary:disabled{background:#ffffff42;color:#394b60}
+ body:not(.island) main .sa-round-tools{padding:12px 14px;border-radius:16px}
+ body:not(.island) main .box:has(.sa-round-tools) .reading{
+  background:var(--control-glass),#bcf3de40
+ }
+ @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  body:not(.island) dialog[open]:not(#transfer,#drawer){
+   background-color:#edf5ffe0
+  }
+ }
+}
+
+/* Pin the operation to the Terminal row even when the browser scales text. */
+.lobby .terminalBand.has-operation{grid-template-rows:minmax(0,1fr)}
+.lobby .terminalBand.has-operation .terminal{min-width:0;grid-area:1/2}
+.lobby .terminalBand.has-operation .terminal-op:not([hidden]){
+ grid-area:1/3;z-index:1;min-height:0;background-color:#302321;
+ -webkit-appearance:none;appearance:none
+}
+@media (any-pointer:coarse){
+ .lobby .console{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ .lobby .terminalBand.has-operation .op-limit{font-size:.86em}
 }
 
 /* The page panes already reflect light in WebGL. Keep just a fine seam
@@ -2522,7 +2600,7 @@ const rescue=(()=>{
 })()
 
 function practiceTools(){
- return `<div class="bank-tools">${rescue.tile()}<button onclick="bonus()"><svg viewBox="0 0 32 32" fill="none" stroke="#292923" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#ffdb62" d="M17 2 4 19h10l-1 11 15-18H17z"/><path d="m5 6 2 2m18 15 3 2"/></svg><b>Quick 5</b><small>Mixed practice · Unseen first</small></button><button onclick="papers()"><svg viewBox="0 0 32 32" fill="none" stroke="#292923" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="4" y="6" width="19" height="23" rx="2" transform="rotate(-8 13 17)" fill="#94b8ef"/><path d="M10 3h12l6 6v17H10z" fill="white"/><path d="M22 3v6h6m-14 5h10m-10 4h10m-10 4h6"/></svg><b>Past papers</b><small>Official papers &amp; mark schemes</small></button></div>`
+ return `<div class="bank-tools has-rescue">${rescue.tile()}<button onclick="bonus()"><svg viewBox="0 0 32 32" fill="none" stroke="#292923" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#ffdb62" d="M17 2 4 19h10l-1 11 15-18H17z"/><path d="m5 6 2 2m18 15 3 2"/></svg><b>Quick 5</b><small>Mixed practice · Unseen first</small></button><button onclick="papers()"><svg viewBox="0 0 32 32" fill="none" stroke="#292923" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="4" y="6" width="19" height="23" rx="2" transform="rotate(-8 13 17)" fill="#94b8ef"/><path d="M10 3h12l6 6v17H10z" fill="white"/><path d="M22 3v6h6m-14 5h10m-10 4h10m-10 4h6"/></svg><b>Past papers</b><small>Official papers &amp; mark schemes</small></button></div>`
 }
 function special(){
  return `<div class="line section"><h2>Economics lab</h2><button class="muted" onclick="subject(4)">${courseLabel(4,econLevel())} · Change level ›</button></div><div class="special">${['Definition sprint','10-mark workshop'].map((t,i)=>`<button class="row" onclick="${i?'subject(4,300)':'subject(4,100);quiz()'}">${badge(i?3:4)}<div>${t}<small>${i?by(4).filter(c=>eligible(c)&&c.k==='10 marks').length+' guided writing prompts':'5 random terms per round'}</small></div>${icon(12,17)}</button>`).join('')}</div>`
@@ -3559,6 +3637,7 @@ function lobby(){
  <div class="micro"><button onclick="dossier()">${sym('Fingerprint',21)} 人员档案</button><button onclick="papers()">${sym('FileText',19)} Past papers</button></div>
  </div>
  <div class="footbar"><span>${sym('Signal',14)} <b>LOCAL</b> &nbsp; / &nbsp; <time>${clockText()}</time></span><span>FOLIO &nbsp; × &nbsp; ARKNIGHTS &nbsp; / &nbsp; 非官方主题</span></div>`)
+ deck.refreshReviews?.()
  transmit(false)
 }
 function transmit(change=true){
@@ -3841,11 +3920,12 @@ SOFTWARE.
 // https://github.com/archisvaze/liquid-glass
 // The shader samples Folio's gradient, not an image of the student's screen.
 // Transparent interiors retain the actual page below the DOM controls.
-function createGlassRenderer(onLoss){
+function createGlassRenderer(onLoss,onRestore){
   const buffer=document.createElement('canvas')
   const gl=buffer.getContext('webgl',{alpha:true,depth:false,stencil:false,antialias:false,premultipliedAlpha:false,powerPreference:'low-power'})
   if(!gl)throw Error('WebGL unavailable')
   buffer.addEventListener('webglcontextlost',e=>{e.preventDefault();onLoss()})
+  buffer.addEventListener('webglcontextrestored',onRestore,{once:true})
   const program=gl.createProgram()
   function attach(type,source){
     const shader=gl.createShader(type)
@@ -3944,10 +4024,12 @@ function createGlassRenderer(onLoss){
     gl.uniform1f(u.Season,season)
     gl.uniform1f(u.Radius,Math.min(radius,w/2,h/2))
     gl.drawArrays(gl.TRIANGLES,0,3)
-    if(gl.isContextLost()||gl.getError()!==gl.NO_ERROR)throw Error('WebGL draw failed')
+    if(gl.isContextLost()){onLoss();return false}
+    if(gl.getError()!==gl.NO_ERROR)return false
     if(canvas.width!==width)canvas.width=width
     if(canvas.height!==height)canvas.height=height
     const ctx=canvas.getContext('2d')
+    if(!ctx)return false
     ctx.clearRect(0,0,width,height)
     ctx.drawImage(buffer,0,buffer.height-height,width,height,0,0,width,height)
   }
@@ -3958,7 +4040,7 @@ function createGlassTrial(){
   const status=document.getElementById('glass-status')
   const reduced=window.matchMedia('(prefers-reduced-transparency: reduce)')
   const quiet=window.matchMedia('(prefers-reduced-motion: reduce)')
-  const selector='body:not(.island)>header,main .sa-promo,main .bank-tools:has(.rescue-tile),main .grid .card,main .box,main .row,main .g10-math,main .paper-group,main .fs-feature,main .fs-grid article,#feedback-section .panel,dialog[open]:not(#transfer)'
+  const selector='body:not(.island)>header,main .sa-promo,main .bank-tools,main .grid .card,main .box,main .row,main .g10-math,main .paper-group,main .fs-feature,main .fs-grid article,#feedback-section .panel,dialog[open]:not(#transfer)'
   const records=new Map()
   let render,observer,resize,frame,scrollTimer,hovered,light,active=false,requested=true
   const standardLight=[0.58,-0.82]
@@ -3967,7 +4049,9 @@ function createGlassTrial(){
   const schedule=()=>{if(active&&!frame)frame=requestAnimationFrame(paint)}
   function remove(el){
     resize?.unobserve(el)
-    records.get(el).canvas.remove()
+    const {canvas}=records.get(el)
+    canvas.remove()
+    canvas.width=canvas.height=0
     el.removeAttribute('data-glass-pane')
     records.delete(el)
   }
@@ -3991,7 +4075,6 @@ function createGlassTrial(){
           resize.observe(el)
         }
         if(record.canvas.parentNode!==el){
-          el.setAttribute('data-glass-pane','')
           el.append(record.canvas)
           record.key=''
         }
@@ -4000,7 +4083,16 @@ function createGlassTrial(){
         const key=[el.clientWidth,el.clientHeight,Math.round(rect.top/16),Math.round(rect.left),innerWidth,innerHeight,season,...beam,...rim].join(':')
         if(record.key===key)continue
         const radius=parseFloat(getComputedStyle(el).borderTopLeftRadius)||0
-        render(record.canvas,rect,radius,beam,season,rim)
+        // A single exhausted 2D canvas must not disable all other panes.
+        // Leave a failed pane in the CSS state until the next invalidation.
+        let success=false
+        try{success=render(record.canvas,rect,radius,beam,season,rim)!==false}catch{}
+        if(!active)return
+        if(success)el.setAttribute('data-glass-pane','')
+        else {
+          el.removeAttribute('data-glass-pane')
+          record.canvas.width=record.canvas.height=0
+        }
         record.key=key
       }
       for(const el of records.keys())if(!visible.has(el))remove(el)
@@ -4023,7 +4115,7 @@ function createGlassTrial(){
     clearTimeout(scrollTimer)
     scrollTimer=setTimeout(schedule,90)
   }
-  const listeners=[[window,'resize',schedule],[window,'pageshow',schedule],[window,'scroll',onScroll],
+  const listeners=[[window,'resize',schedule],[window,'scroll',onScroll],
     [document,'pointerdown',shine],[document,'pointermove',shine],[document,'pointerup',resetLight],
     [document,'pointercancel',resetLight],[document,'pointerleave',resetLight]]
   function setActive(on,message=''){
@@ -4051,13 +4143,26 @@ function createGlassTrial(){
     render=null
     setActive(false,'WebGL unavailable. Using the original glass.')
   }
+  function resume(){
+    if(!requested||reduced.matches||document.hidden)return
+    if(!active){sync();return}
+    hovered=null;light=null
+    for(const record of records.values())record.key=''
+    schedule()
+  }
   function sync(){
     if(!requested||reduced.matches){
       setActive(false,requested?'Reduce Transparency is on.':'')
       return
     }
     try{
-      render??=createGlassRenderer(fail)
+      if(!render){
+        const next=createGlassRenderer(
+          ()=>{if(render===next)fail()},
+          ()=>{if(!render)resume()}
+        )
+        render=next
+      }
       observer??=new MutationObserver(schedule)
       resize??=new ResizeObserver(schedule)
       setActive(true)
@@ -4067,11 +4172,13 @@ function createGlassTrial(){
   if(mode==='liquid'||mode==='original')requested=mode==='liquid'
   else try{requested=betaStorage.getItem('glass')!=='original'}catch{}
   reduced.addEventListener?.('change',sync)
+  window.addEventListener('pageshow',resume)
+  document.addEventListener('visibilitychange',resume)
   if(requested)sync()
   return {toggle(){
     requested=!active
     sync()
-    try{betaStorage.setItem('glass',active?'liquid':'original')}catch{}
+    try{betaStorage.setItem('glass',requested?'liquid':'original')}catch{}
     if(mode){
       const next=new URL(location.href)
       next.searchParams.delete('glass')
@@ -4152,7 +4259,7 @@ async function sendReview(ev){
     status.textContent='Choose a rating or write a comment first.'
     return
   }
-  const message=['Folio Beta · 417c7d1',rating?rating+' / 5':'',note].filter(Boolean).join('\n')
+  const message=['Folio Beta · 9edd119',rating?rating+' / 5':'',note].filter(Boolean).join('\n')
   try{
     await navigator.clipboard.writeText(message)
     status.textContent='Copied! Paste it into the beta group chat.'
@@ -4940,12 +5047,16 @@ function openCoursePicker(initial,done){
   function update(){
     const selected=selection()
     for(const field of levels)field.parentElement.hidden=!selected.includes(Number(field.dataset.course))
+    for(const input of choices)input.parentElement?.classList.toggle('course-selected',input.checked)
     submit.disabled=!selected.length
     submit.textContent=initial?'Done':selected.length?'继续 · 已选 '+selected.length+' 门':'继续'
   }
   picker.onchange=update
   if(!initial)picker.oncancel=e=>e.preventDefault()
-  picker.onclose=()=>picker.remove()
+  picker.onclose=()=>{
+    if(initial)modal.classList.remove('behind-picker')
+    picker.remove()
+  }
   submit.onclick=()=>{
     const selected=selection()
     if(!selected.length)return
@@ -4955,6 +5066,7 @@ function openCoursePicker(initial,done){
   }
   update()
   picker.showModal()
+  if(initial)modal.classList.add("behind-picker")
   picker.querySelector('h2').focus()
 }
 
@@ -5204,6 +5316,7 @@ function launchSite(config,preview=false){
   function paintOperation(button,list){
     // Test-only students have no school finals to show. Keep the original seal.
     button.hidden=!list.length&&!names.some((_,i)=>isSchoolSubject(i)&&(preview||db.subjects.includes(i)))
+    button.parentElement.classList.toggle('has-operation',!button.hidden)
     if(button.hidden){
       delete button.dataset.operations
       button.onclick=null
@@ -5254,6 +5367,7 @@ function launchSite(config,preview=false){
     const placement=new MutationObserver(placeReviews)
     placement.observe(host,{childList:true})
     const deck=document.querySelector('#deck')
+    if(deck)deck.refreshReviews=placeReviews
     if(deck)placement.observe(deck,{childList:true,attributes:true,attributeFilter:['hidden']})
     placement.observe(document.body,{attributes:true,attributeFilter:['class']})
   }
@@ -5339,6 +5453,7 @@ function launchSite(config,preview=false){
   refresh()
   if(site.sprints.length)setInterval(refresh,15000)
   window.addEventListener('hashchange',route)
+  window.addEventListener('pageshow',refresh)
   document.addEventListener('visibilitychange',refresh)
   let taps=[],timer
   const signTap=()=>trigger('footer')
@@ -5478,6 +5593,7 @@ function enableLensDrag(nav){
 // A rounded lens samples the backdrop inwards near the rim. The displacement
 // lives on the backdrop only, never on the button labels or dialog text.
 function installRefraction(){
+  if(window.matchMedia?.('(any-pointer:coarse)')?.matches)return
   // iPadOS can parse url() without rendering the displacement on a backdrop.
   // Use the CSS lens there, including when Safari requests a desktop site.
   if(window.CSS?.supports('-webkit-touch-callout','none'))return
@@ -5530,7 +5646,7 @@ function installRefraction(){
   })
   function collect(){
     const active=reduced.matches||document.body.classList.contains('liquid-active')||document.body.classList.contains('island')?[]:
-      [...document.querySelectorAll('body>header,main .sa-promo,main .bank-tools:has(.rescue-tile),body>dialog[open]:not(#drawer,#transfer)')]
+      [...document.querySelectorAll('body>header,main .sa-promo,main .bank-tools.has-rescue,body>dialog[open]:not(#drawer,#transfer)')]
     for(const [panel,{filter}] of surfaces){
       if(active.includes(panel))continue
       resize.unobserve(panel)
