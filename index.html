@@ -4077,7 +4077,7 @@ async function sendReview(ev){
     status.textContent='Choose a rating or write a comment first.'
     return
   }
-  const message=['Folio Beta · 5b591f3',rating?rating+' / 5':'',note].filter(Boolean).join('\n')
+  const message=['Folio Beta · 94c32cd',rating?rating+' / 5':'',note].filter(Boolean).join('\n')
   try{
     await navigator.clipboard.writeText(message)
     status.textContent='Copied! Paste it into the beta group chat.'
@@ -4529,6 +4529,7 @@ function startHolidays(site,preview){
         <g transform="translate(33 145)" stroke="#cde6bd" stroke-width="1.3"><use href="#holly-leaf" fill="#45876b"/><use href="#holly-leaf" fill="#22674f" transform="rotate(110)"/><use href="#holly-leaf" fill="#559170" transform="rotate(-90)"/></g>
         <g fill="#e45146" stroke="#ffd591"><circle cx="28" cy="143" r="6"/><circle cx="39" cy="142" r="6"/><circle cx="34" cy="152" r="6"/></g>
       </svg>
+      <img hidden width="500" height="500" alt="Mariah Carey · Merry Christmas" src="https://y.gtimg.cn/music/photo_new/T002R500x500M000003dTCt83IFvnA_3.jpg">
       <img hidden width="300" height="300" alt="Mariah Carey · Merry Christmas" src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02c0862332847213b151ffab31">
     </div>`
     const lights=Array.from({length:12},(_,i)=>`<i style="--j:${i}"></i>`).join('')
@@ -4547,13 +4548,17 @@ function startHolidays(site,preview){
     popup.querySelector('.letter-x').onclick=closeGift
     if(!popup.open)popup.showModal()
     if(winter){
-      const art=popup.querySelector('.record-sleeve img')
-      art.onload=()=>{
-        if(!art.naturalWidth)return
-        art.hidden=false
-        art.parentElement.classList.add('cover-ready')
+      // Don't let one slow image host delay the other or switch an already visible cover.
+      let shown=false
+      for(const art of popup.querySelectorAll('.record-sleeve img')){
+        art.onload=()=>{
+          if(shown||!art.naturalWidth)return
+          shown=true
+          art.hidden=false
+          art.parentElement.classList.add('cover-ready')
+        }
+        if(art.complete)art.onload()
       }
-      if(art.complete)art.onload()
       radio=christmasRadio(popup,track,preview,christmasMP3)
     }
     if(!preview&&!forced)try{betaStorage.setItem(key(),'open')}catch{}
