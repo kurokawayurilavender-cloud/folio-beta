@@ -2243,7 +2243,7 @@ function practiceAngles(){
   const pool=current.filter(c=>c.specialAngle!=null)
   const batch=[],used={sin:0,cos:0,tan:0}
   for(const {deg} of shuffle(specialAngles.slice())){
-    const choices=picks(pool.filter(c=>c.specialAngle===deg))
+    const choices=drillPicks(pool.filter(c=>c.specialAngle===deg))
     const fresh=choices.filter(c=>!R(c).due)
     const next=fresh.length?fresh.sort((a,b)=>used[a.ratio]-used[b.ratio])[0]:choices[0]
     if(next){batch.push(next);used[next.ratio]++}
@@ -2286,7 +2286,7 @@ function mathWorkbook(){
 function workbookRound(index){
   const groups=workbookGroups()
   const list=index==null?interleave(shuffle(groups).map(set=>picks(set))):groups[index]
-  if(list)start(list.slice(0,5),'workbook')
+  if(list)start((list.length?list:groups.flat()).slice(0,5),'workbook')
 }
 
 function econLevel(){return levelFor(4)}
@@ -2315,13 +2315,14 @@ function plan(){
  let due=[],fresh=[]
  for(let i of rotateBy(db.subjects,day())){
   const list=by(i).filter(eligible)
-  due.push(list.filter(c=>R(c).due<=day()).sort((a,b)=>R(a).due-R(b).due))
+  due.push(list.filter(c=>!mastered(c)&&R(c).due<=day()).sort((a,b)=>R(a).due-R(b).due))
   const left=db.n-list.filter(c=>R(c).first===day()).length
-  fresh.push(varied(list.filter(c=>!R(c).due)).slice(0,Math.max(0,left)))
+  fresh.push(varied(list.filter(c=>!studied(c))).slice(0,Math.max(0,left)))
  }
  return interleave(due).concat(interleave(fresh))
 }
 function picks(list){
+ list=list.filter(c=>!mastered(c))
  const now=day()
  return varied(list.filter(c=>!R(c).due)).concat(
   list.filter(c=>R(c).due<=now).sort((a,b)=>R(a).due-R(b).due),
@@ -2329,9 +2330,14 @@ function picks(list){
 }
 function bonus(){
  const pool=rotateBy(db.subjects,day()+(db.days[day()]||0)).map(i=>by(i).filter(eligible))
- const fresh=interleave(pool.map(xs=>varied(xs.filter(c=>c.bank&&!R(c).due))))
+ const fresh=interleave(pool.map(xs=>varied(xs.filter(c=>c.bank&&!studied(c)))))
  const rest=interleave(pool.map(xs=>picks(xs.filter(c=>!c.bank||R(c).due))))
  const full=fresh.concat(rest)
+ if(!full.length){
+   if(island)return showPanel('REVIEW','全部掌握','<p>可以进入学科页面，自选题目重练。</p>')
+   modal.innerHTML='<h2>All caught up</h2><p>Open a lesson to practise a card again.</p><button class="primary" onclick="modal.close()">Done</button>'
+   return modal.showModal()
+ }
  const take=full.filter(c=>R(c).lastPractice!==day()).concat(full.filter(c=>R(c).lastPractice===day()))
  start(take.slice(0,5))
 }
@@ -2348,9 +2354,9 @@ const rescue=(()=>{
   const batchSize=n=>n>5?Math.ceil(n/Math.ceil(n/5)):n
   function schedule(p,today=day()){
     const list=pool(p),days=dateNum(p.date)-today
-    const done=list.filter(c=>Object.hasOwn(p.done,c.id))
+    const done=list.filter(c=>mastered(c)||Object.hasOwn(p.done,c.id))
     const finished=done.filter(c=>p.done[c.id]===today)
-    const remaining=list.filter(c=>!Object.hasOwn(p.done,c.id))
+    const remaining=list.filter(c=>!mastered(c)&&!Object.hasOwn(p.done,c.id))
     const priority=c=>R(c).bad?0:R(c).due<=today?1:!R(c).due?2:3
     const ordered=[0,1,2,3].flatMap(n=>{
       const groups=new Map()
@@ -2522,7 +2528,7 @@ function tabsFor(opts,value,fn){
  return `<div class="tabs">${opts.map((label,i)=>`<button aria-pressed="${i===value}" class="${i===value?'chosen':''}" onclick="${fn(i)}">${label}</button>`).join('')}</div>`
 }
 function cmsRound(){
- start(picks(cmsCards.filter(eligible)).slice(0,5),'subject')
+ start(drillPicks(cmsCards.filter(eligible)).slice(0,5),'subject')
 }
 function subject(i,f=0){
  sub=i;filter=f
@@ -2553,7 +2559,7 @@ function batchLength(n){
 function dailyBatch(pending=plan()){
  const group=pending.slice(0,batchLength(pending.length))
  if(!group.length||group.length>=3)return group
- const pool=db.subjects.flatMap(by).filter(c=>eligible(c)&&!group.includes(c))
+ const pool=db.subjects.flatMap(by).filter(c=>eligible(c)&&!studied(c)&&!group.includes(c))
  const extra=picks(pool)
  return group.concat(extra.filter(c=>R(c).lastPractice!==day()),extra.filter(c=>R(c).lastPractice===day())).slice(0,3)
 }
@@ -2564,6 +2570,7 @@ function practiceBatch(list,first=null){
  const batch=[]
  const seed=first||list[0]
  if(!seed)return batch
+ if(!first&&list.every(mastered))return list.filter(eligible).slice(0,5)
  const sameKind=c=>c.s!==4||c.k===seed.k
  function addFrom(pool,limit){
   for(const c of picks(pool)){
@@ -2614,7 +2621,7 @@ function papers(subjectId=-1){
  ${subjectId<0?'': '<button class="soft" onclick="papers()">View all subjects</button>'}</div>`)
 }
 
-function grid(test=false){return '<div class="grid">'+names.map((name,i)=>{if(i===3)return '';if(test==='selected'?!db.subjects.includes(i):(i>=8&&i<=10)!==test)return '';let list=by(i).filter(eligible),l=list.filter(c=>R(c).due).length;return `<button class="card" onclick="subject(${i})"><div class="flex">${badge(i)}<div><h3>${name}</h3><small>${test==='selected'&&i===5&&courses[i]==='AP Physics 1'?'G10 Physics':courses[i]}</small></div></div><span class="go">${l} / ${list.length}</span><div class="track"><div style="width:${list.length?100*l/list.length:0}%"></div></div></button>`}).join('')+'</div>'}
+function grid(test=false){return '<div class="grid">'+names.map((name,i)=>{if(i===3)return '';if(test==='selected'?!db.subjects.includes(i):(i>=8&&i<=10)!==test)return '';let list=by(i).filter(eligible),l=list.filter(studied).length;return `<button class="card" onclick="subject(${i})"><div class="flex">${badge(i)}<div><h3>${name}</h3><small>${test==='selected'&&i===5&&courses[i]==='AP Physics 1'?'G10 Physics':courses[i]}</small></div></div><span class="go">${l} / ${list.length}</span><div class="track"><div style="width:${list.length?100*l/list.length:0}%"></div></div></button>`}).join('')+'</div>'}
 function tests(){page(2,`<h1>Standardized tests</h1><p class="muted">Choose a skill to practise. Use settings to include a test in daily review.</p><button style="margin-top:16px" class="soft" onclick="papers()">Past papers ↗</button><div class="section">${grid(true)}</div><p class="foot">Original practice · Test guides　<a href="https://ielts.org/take-a-test/test-types/ielts-academic-test" target="_blank">IELTS Academic</a>　<a href="https://www.ets.org/toefl/test-takers/ibt/about/content.html" target="_blank">TOEFL iBT</a>　<a href="https://satsuite.collegeboard.org/sat/whats-on-the-test" target="_blank">SAT</a></p>`)}
 
 function streakStats(today=day()){
@@ -2658,13 +2665,13 @@ function showStreak(offset=0){
  <p class="muted">Gold marks study days. Rate a card, add a lesson to review or answer a sprint question. Each local day counts once.</p>`
  if(!modal.open)modal.showModal()
 }
-function home(){if(island)return lobby();let q=plan(),streak=streakStats().current,subjectCount=new Set(q.map(c=>c.s)).size
-page(0,`<div class="line topline"><h1>Today</h1><span class="muted">${new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</span></div><section class="hero"><div class="eyebrow">Daily review</div><h1>${q.length?q.length+(q.length===1?' card ready':' cards ready'):'All caught up'}</h1><div class="stats">${q.length?subjectCount+(subjectCount===1?' subject · ':' subjects · '):''}${db.days[day()]||0} completed · <button class="streak-link" onclick="showStreak()" aria-label="View study calendar, ${streak} day streak">${icon(17,16)}${streak}-day streak</button></div><button class="primary" onclick="${q.length?"start(dailyBatch(),'daily')":'learn()'}">${icon(13,16)} ${q.length?'Review '+dailyBatch(q).length+' cards':'Explore lessons'}</button></section>${practiceTools()}<div class="line section"><h2>Your subjects</h2><button class="muted" onclick="learn()">All lessons ${icon(12,14)}</button></div>${grid("selected")}${db.subjects.includes(4)?special():""}`)}
+function home(){if(island)return lobby();let q=plan(),batchCount=dailyBatch(q).length,streak=streakStats().current,subjectCount=new Set(q.map(c=>c.s)).size
+page(0,`<div class="line topline"><h1>Today</h1><span class="muted">${new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</span></div><section class="hero"><div class="eyebrow">Daily review</div><h1>${q.length?q.length+(q.length===1?' card ready':' cards ready'):'All caught up'}</h1><div class="stats">${q.length?subjectCount+(subjectCount===1?' subject · ':' subjects · '):''}${db.days[day()]||0} completed · <button class="streak-link" onclick="showStreak()" aria-label="View study calendar, ${streak} day streak">${icon(17,16)}${streak}-day streak</button></div><button class="primary" onclick="${q.length?"start(dailyBatch(),'daily')":'learn()'}">${icon(13,16)} ${q.length?'Review '+batchCount+(batchCount===1?' card':' cards'):'Explore lessons'}</button></section>${practiceTools()}<div class="line section"><h2>Your subjects</h2><button class="muted" onclick="learn()">All lessons ${icon(12,14)}</button></div>${grid("selected")}${db.subjects.includes(4)?special():""}`)}
 function settings(){if(island)return reviewSetup();modal.innerHTML=`<div class="review-settings"><div class="line"><h2>Review settings</h2><button aria-label="Close" onclick="modal.close()">✕</button></div><label class="review-limit">New cards per subject each day<select>${[3,4,5].map(n=>'<option '+(n===db.n?'selected':'')+'>'+n+'</option>').join('')}</select></label><button type="button" class="folio-switch" id="edit-courses" onclick="editCourses(this)">Subjects &amp; levels<strong>${db.subjects.length} selected ›</strong></button>${folioPrefs()}<button class="primary" onclick="applySettings()">Save settings</button></div>`;modal.showModal()}
 function applySettings(){if(!island){saveCourseSettings();return}let sub=[...modal.querySelectorAll('input:checked')].map(x=>+x.value);if(!sub.length)return alert('Select at least one subject.');db.subjects=sub;db.n=+modal.querySelector('select').value;save();modal.close();home()}
 function learn(){page(1,`<h1>Learn</h1><p class="muted">Pick a lesson, study an example and test your recall.</p>${db.last&&cards.some(c=>c.id===db.last&&eligible(c))?'<div class="box line"><b>Last opened · '+cards.find(c=>c.id===db.last).t+'</b><button class="blue" onclick="lesson(db.last)">Resume</button></div>':''}<div class="section">${grid()}</div>${special()}<div class="foot">Course references · <a target="_blank" href="https://apcentral.collegeboard.org/courses/ap-chemistry">AP Chemistry</a> · <a target="_blank" href="https://apcentral.collegeboard.org/courses/ap-physics-1">AP Physics 1</a> · 　<a target="_blank" href="https://www.ibo.org/programmes/diploma-programme/curriculum/">IB DP</a>　· G10 Math Team, Lectures 1–10 (Pilot Edition)</div>`)}
 let filter=0,sub=0,current=[],origin='home',queue=[],pos=0,combo=0,correct=0
-function rows(list,err=false){return list.map(c=>`<button class="row" onclick="${err||c.saId?"single('"+c.id+"')":"lesson('"+c.id+"')"}">${badge(c.s)}<div>${c.t}<small>${err?names[c.s]+' · ':''}${c.u} ${c.k?' · '+c.k:''}${levelLabel(c)}</small></div><span class="pill">${c.s===0?(err||R(c).bad?'重练':R(c).due?R(c).due<=day()?'待复习':'已学':'学习'):err?'Retry':R(c).bad?'Retry':R(c).due?R(c).due<=day()?'Due':'Studied':'Study'}</span></button>`).join('')}
+function rows(list,err=false){return list.map(c=>`<button class="row" onclick="${err||c.saId?"single('"+c.id+"')":"lesson('"+c.id+"')"}">${badge(c.s)}<div>${c.t}<small>${err?names[c.s]+' · ':''}${c.u} ${c.k?' · '+c.k:''}${levelLabel(c)}</small></div><span class="pill">${c.s===0?(err||R(c).bad?'重练':mastered(c)?'已掌握':R(c).due?R(c).due<=day()?'待复习':'已学':'学习'):err?'Retry':R(c).bad?'Retry':mastered(c)?'Mastered':R(c).due?R(c).due<=day()?'Due':'Studied':'Study'}</span></button>`).join('')}
 
 function errors(){current=pending();page(3,`<div class="wrap"><div class="line"><h2>Mistakes · ${current.length}</h2>${current.length?'<button class="primary" onclick="start(current,\'errors\')">Retry all</button>':''}</div>${current.length?rows(current):'<div class="box center">No mistakes yet<p class="muted">Choose Again or Unsure to save a card here. Mark it Confident to remove it.</p><button class="soft" onclick="home()">Back to Today</button></div>'}</div>`)}
 function single(id){start(pending().filter(c=>c.id===id),'errors')}
@@ -3059,7 +3066,7 @@ function reading(c){
 
 function lesson(id){let c=cards.find(x=>x.id===id);if(!c)return home();if(c.workbookOnly)return start([c],'workbook');if(editingSite&&c.s===1&&!eligible(c))db.mathCourse=c.level;if(editingSite&&!eligible(c)){if(c.s===4)db.econLevel=c.level==='G10'?'G10':c.level==='HL'||c.hl?'HL':'SL';else if(trackFor(c.s)==='both'){db.subjectLevels??={};db.subjectLevels[c.s]=c.level}}if(!eligible(c))return subject(c.s);sub=c.s;if(!current.includes(c)||current.some(x=>x.s!==sub||R(x).bad&&current.length===1)){current=by(sub).filter(eligible);filter=0}db.last=id;save();const count=practiceBatch(current,c).length
 page(sub>=8&&sub<=10?2:1,`<div class="wrap" lang="${sub===0?'zh-CN':'en'}"><button class="back" onclick="subject(sub,filter)">‹ ${sub===0?'语文目录':names[sub]+' lessons'}</button><div class="box"><span class="pill">${c.u} · ${c.k||courses[sub]}${levelLabel(c)}</span><h2 class="big">${c.t}</h2>${reading(c)}${c.audio?`<button class="soft" onclick="listen(this.dataset.id)" data-id="${c.id}">Play audio</button><div id="speech"></div>`:""}<p>${cardText(c,c.l)}</p>${referenceLine(c)}<div class="answer"><b>${c.bank&&!c.k?(sub===0?'思考题':'Try this'):sub===0?'例析':c.k==='10 marks'?'Prompt':'Example'}</b>${cardText(c,c.e)}</div>${c.k==='10 marks'?model(c):c.bank&&!c.k?`<details><summary style="cursor:pointer">${sub===0?'查看例析':'Worked answer'}</summary>${model(c)}</details>`:''}<div class="line"><button class="primary" onclick="start(practiceBatch(current,cards.find(x=>x.id===db.last)),'lesson')">${sub===0?'随堂练习 · '+count+' 题':'Try '+count+' questions'}</button><button class="soft" onclick="mark()">${sub===0?'加入复习':'Add to review'}</button></div></div></div>`)}
-function mark(){let c=cards.find(x=>x.id===db.last);if(!R(c).due){db.r[c.id]={first:day(),due:day()+1,lv:0};recapExtra('lessons')}recordStudy();finishLesson(c)}
+function mark(){let c=cards.find(x=>x.id===db.last);if(mastered(c)||!R(c).due){db.r[c.id]={first:R(c).first??day(),due:day()+1,lv:0};recapExtra('lessons')}recordStudy();finishLesson(c)}
 function finishLesson(c){let next=current[current.indexOf(c)+1];page(1,`<div class="wrap box center"><h2>✓ ${c.s===0?'已加入复习':'Added to review'}</h2><p>${c.t} · ${c.s===0?(R(c).due<=day()?'今天复习':(R(c).due-day())+' 天后复习'):R(c).due<=day()?'Due today':(R(c).due-day())+'d until review'}</p>${next?`<button class="primary" onclick="lesson('${next.id}')">${c.s===0?'下一篇':'Next'} · ${next.t}</button>`:''}<button class="soft" onclick="subject(sub,filter)">${c.s===0?'语文目录':'Lesson list'}</button></div>`)}
 function start(list,o='home'){if(!list.length)return;origin=o;queue=list.slice();pos=combo=correct=0;question()}
 function leave(){if(origin==='workbook')return mathWorkbook();if(origin==='finals')return window.openFinals()||home();if(origin==='rescue')return rescue.open();if(island&&origin==='stage')return routeMap(...activeStage);if(origin==='home'||origin==='daily')home();else if(origin==='errors')errors();else if(origin==='lesson')lesson(db.last);else subject(sub,filter)}
@@ -3090,14 +3097,34 @@ function recallActions(c,essay){
 }
 
 function hintMe(){let c=queue[pos];$('#hint').innerHTML='<div class="answer pop">'+cardText(c,c.k?c.tags[0]:c.l)+'</div>'}
-function reviewDays(c,n){
-    const mastered=[5,10,21,35]
-    return n===0?2:n===1?3:mastered[Math.min(mastered.length-1,R(c).lv||0)]
-  }
+// Older Beta builds incremented lv only on Confident. Read those records
+// as mastered too, without rewriting the student's stored history at boot.
+function mastered(c){
+  const r=R(c)
+  return !r.bad && (r.mastered===true || r.lv>0)
+}
+function studied(c){return mastered(c)||Number.isFinite(R(c).due)}
+function reviewDays(n){return [1,3,null][n]}
+function reviewLabel(c,n){
+  if(n===2)return c.s===0?'不再复习':'No more reviews'
+  const days=reviewDays(n)
+  return c.s===0?days+' 天后':days+(days===1?' day':' days')
+}
+function reviewRecord(r,n,d){
+  const record={first:r.first??d,lastPractice:d,bad:n!==2}
+  if(n===2)record.mastered=true
+  else record.due=d+reviewDays(n)
+  return record
+}
+function drillPicks(list){
+  const remaining=picks(list)
+  return remaining.length?remaining:list
+}
+
 function reveal(){let c=queue[pos],essay=Array.isArray(c.a)
-$('#result').innerHTML=`<div class="pop">${model(c)}${essay?'<h3>Self-check</h3>'+['I used accurate, relevant terms.','I labelled axes, curves and key points.','I used my diagram to explain each change.','I addressed the conditions in the question.'].map(t=>'<label><input type="checkbox"> '+t+'</label>').join(''):'<p class="muted">'+(c.s===0?'对照参考答案，检查观点、文本依据和表达效果。':c.k?'Check the key ideas above. Equivalent wording is fine.':'How well did you remember it?')+'</p>'}<div class="ratings">${(c.s===0?['忘了','模糊','掌握']:['Again','Unsure','Confident']).map((t,i)=>`<button onclick="rate(${i})">${t}<small>${reviewDays(c,i)} ${c.s===0?'天后':'days'}</small></button>`).join('')}</div></div>`;$('#result').scrollIntoView({behavior:'smooth',block:'nearest'})}
+$('#result').innerHTML=`<div class="pop">${model(c)}${essay?'<h3>Self-check</h3>'+['I used accurate, relevant terms.','I labelled axes, curves and key points.','I used my diagram to explain each change.','I addressed the conditions in the question.'].map(t=>'<label><input type="checkbox"> '+t+'</label>').join(''):'<p class="muted">'+(c.s===0?'对照参考答案，检查观点、文本依据和表达效果。':c.k?'Check the key ideas above. Equivalent wording is fine.':'How well did you remember it?')+'</p>'}<div class="ratings">${(c.s===0?['忘了','模糊','掌握']:['Again','Unsure','Confident']).map((t,i)=>`<button onclick="rate(${i})">${t}<small>${reviewLabel(c,i)}</small></button>`).join('')}</div></div>`;$('#result').scrollIntoView({behavior:'smooth',block:'nearest'})}
 function rate(n){let c=queue[pos],r=R(c),d=day();rescue.record(c,d);
-db.r[c.id]={first:r.first??d,lastPractice:d,due:d+reviewDays(c,n),lv:n===2?(r.lv||0)+1:0,bad:n!==2}
+db.r[c.id]=reviewRecord(r,n,d)
 if(n===2){correct++;combo++}else combo=0
 db.days[d]=(db.days[d]||0)+1;delete db.drafts[c.id];if(island)adjustFocus(n);save();pos++;question();if(pos>=queue.length){if(correct!==pos||!window.folioSignal?.("perfect"))window.folioSignal?.("round")}else if(n===0)window.folioSignal?.("wrong")}
 home()
@@ -3563,7 +3590,7 @@ function subjects(study=false){
  panel('subjects',study?'Study':'Subjects',`<div class="roster">
  <div class="line"><div><small class="kicker">${study?'02 / LEARNING CENTER':'01 / MAIN THEME'}</small><h1>${study?'自主学习':'学科编队'}</h1></div><div class="rollers"><button onclick="slide(-1)" aria-label="上一组">${sym('ChevronLeft')}</button><button onclick="slide(1)" aria-label="下一组">${sym('ChevronRight')}</button></div></div>
  <div class="rail">${names.map((name,i)=>{if(i===3)return '';
- let list=by(i).filter(eligible),done=list.filter(c=>R(c).due).length
+ let list=by(i).filter(eligible),done=list.filter(studied).length
  return `<button class="subjectfile" style="--tint:${['#67403a','#143851','#515561','#5e4b33','#315952','#173968','#016481','#366555','#732f2d','#243543','#552a38'][i%11]};--shift:${i*9}%" onclick="${study?'subject':'routeMap'}(${i})">
  <small>${two(i>3?i:i+1)} &nbsp;/&nbsp; ${codes[i]}</small><strong>${codes[i]}</strong>${sym(glyph[i],68)}<span>${courses[i]}</span><b>${labels[i]}</b><em>${name}</em>
  <div>${done} / ${list.length} ${sym('ChevronsRight',18)}</div></button>`}).join('')}</div>
@@ -3595,7 +3622,7 @@ function routeMap(i=chosen,j=i===activeStage?.[0]?activeStage[1]:0){
  <small>${courses[i]} &nbsp; / &nbsp; ${two(list.length)} STAGES</small></div>
  <div class="mapfield"><svg class="routePath" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="${pts.map(v=>v.join(',')).join(' ')}" stroke="#e3f7ff" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
  ${nodes.map((g,k)=>{
- const z=k+startIdx,done=g.list.every(c=>R(c).due&&!R(c).bad)
+ const z=k+startIdx,done=g.list.every(c=>studied(c)&&!R(c).bad)
  return `<button style="left:${pts[k][0]}%;top:${pts[k][1]}%" class="node ${z===j?'picked':''}" aria-label="${code(z)} ${esc(g.name)}" aria-pressed="${z===j}" onclick="routeMap(${i},${z})"><strong>${sym(done?'CircleCheck':z===j?'Crosshair':'Hexagon',16)}${code(z)}</strong><span>${esc(g.name)}</span></button>`}).join('')}</div>
  <div class="routeFoot"><button aria-label="上一章节" onclick="routeMap(${i},${startIdx-1})" ${startIdx===0?'disabled':''}>${sym('ChevronLeft')}</button>
  <span>SECTOR &nbsp; ${two(1+startIdx/5)} / ${two(Math.ceil(list.length/5))}</span>
@@ -3603,7 +3630,7 @@ function routeMap(i=chosen,j=i===activeStage?.[0]?activeStage[1]:0){
  </div>
  <aside class="brief"><div class="mapmeta"><span>MAIN THEME</span>${sym(glyph[i],26)}</div>
  <h1>${code(j)}</h1><h2>${esc(group.name)}</h2>
- <div class="progressLine">${group.list.filter(c=>R(c).due).length} / ${group.list.length} 已学</div>
+ <div class="progressLine">${group.list.filter(studied).length} / ${group.list.length} 已学</div>
  <div class="briefNote">行动目标</div><p>${esc(group.list.slice(0,3).map(c=>c.t.split(' · ').at(-1)).join(' · '))}</p>
  ${group.list.length<3?'<small>本关含同科补充题，凑齐 3 题。</small>':''}
  ${i===1?mapMathCourse():i===4?mapEconomicsCourse():''}${trackFor(i)==='both'?`<button class="asideBtn" onclick="chooseLevel(${i},'${levelFor(i)==='SL'?'HL':'SL'}',true)">IB ${levelFor(i)} ⇄ 切换级别</button>`:''}
@@ -3654,7 +3681,7 @@ function reviewSetup(){
  showPanel('SYSTEM  /  SETTINGS','复习设置',`
  <label class="quota">每科每日新题<select aria-label="每科每日新题">${[3,4,5].map(n=>'<option '+(n===db.n?'selected':'')+'>'+n+'</option>').join('')}</select></label>
  <div class="preferences">${names.map((t,i)=>i===3?'':`<label><input type="checkbox" value="${i}" ${db.subjects.includes(i)?'checked':''}> ${labels[i]}</label>`).join('')}</div>
- ${folioPrefs()}<p class="setup-note">每轮 3–5 题，优先复习到期题。选「忘了」2 天后复习，「模糊」3 天后复习。连续选择「掌握」，复习间隔依次为 5、10、21、35 天。</p>
+ ${folioPrefs()}<p class="setup-note">每轮 3–5 题，优先复习到期题。「忘了」1 天后复习，「模糊」3 天后复习，「掌握」不再安排复习。</p>
  <div role="alert" class="setup-alert"></div>
  <button class="primary" onclick="saveSetup()">保存设置</button>`)
 }
@@ -4894,7 +4921,7 @@ async function sendReview(ev){
     status.textContent='Choose a rating or write a comment first.'
     return
   }
-  const message=['Folio Beta · 96a8f37',rating?rating+' / 5':'',note].filter(Boolean).join('\n')
+  const message=['Folio Beta · 8cf2af2',rating?rating+' / 5':'',note].filter(Boolean).join('\n')
   try{
     await navigator.clipboard.writeText(message)
     status.textContent='Copied! Paste it into the beta group chat.'
@@ -4959,7 +4986,7 @@ function roundSticker(wins,total,cn=false){
   }else{
     files=perfect?['cheer.gif','grin.jpg','glow.jpg','excited.jpg','yum.jpg','pink.jpg','smile.jpg','run.jpg']:['sheep.jpg','stuck.jpg','what.jpg','red.jpg','pixel.jpg','chaos.jpg','smile.jpg']
     if(document.body.dataset?.holiday==='christmas')files.unshift('santa.jpg')
-    line=cn?(perfect?'全对！放学路上就是这个状态。':'我和这道题，过几天还得见一面。'):(perfect?'Me leaving the exam hall.':'Me when this question comes back in a few days.')
+    line=cn?(perfect?'全对！放学路上就是这个状态。':'我和这道题，还得再见一面。'):(perfect?'Me leaving the exam hall.':'Me when this question comes back.')
   }
   const file=files[Math.floor(Math.random()*files.length)]
   return `<figure class="round-sticker"><button type="button" onclick="nextReaction(this)" aria-label="${cn||island?'换个表情包':'Shuffle sticker'}"><img src="${reactionImage('/reactions/'+file)}" alt="" decoding="async"><span>↻</span></button><figcaption>${line}</figcaption></figure>`
@@ -5483,7 +5510,7 @@ function startFeatures(site,preview){
       const i=Number(b.closest('article').dataset.course)
       if(b.dataset.do==='topics')return subject(i)
       if(b.dataset.do==='plan')return rescue.forSubject(i,f.end)
-      start(finalsBatch(by(i).filter(eligible)),'finals')
+      const next=finalsBatch(by(i).filter(eligible));if(next.length)start(next,'finals');else subject(i)
     }
     return true
   }
