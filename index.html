@@ -2928,7 +2928,114 @@ body.liquid-active:not(.island) :is(header,.sa-promo,.bank-tools)[data-glass-pan
  }
 }
 @media(prefers-reduced-transparency:reduce){.glass-rim{display:none!important}}
+
+/* Scheduled intervals stay together. Retiring a card is a separate action. */
+#result .ratings{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px
+}
+#result .ratings button{min-width:0;min-height:52px}
+#result .ratings button:nth-child(3){background:#dceaff;color:#154783}
+body:not(.island) #result .ratings button:nth-child(3){background:var(--control-glass),#96c6fe77}
+#result .ratings button:last-child{
+ grid-column:1/-1;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+ gap:4px 10px;padding-inline:10px
+}
+#result .ratings button:last-child small{display:inline;margin:0;font-weight:450}
+@media(max-width:440px){
+ #result .ratings{gap:7px}
+ #result .ratings button{font-size:clamp(12px,3.6vw,14px);padding-inline:1px}
+}
+@media(prefers-reduced-transparency:reduce){
+ body:not(.island) #result .ratings button:nth-child(3){background:#dceaff}
+}
 </style><style>.MafsView{display:block;background:var(--mafs-bg);overflow:hidden;-webkit-user-select:none;user-select:none;font-family:inherit;font-variant-numeric:tabular-nums;touch-action:none;outline:0;--mafs-bg: black;--mafs-fg: white;--mafs-origin-color: var(--mafs-fg);--mafs-line-color: #555;--mafs-line-stroke-dash-style: 4, 3;--mafs-axis-stroke-width: 1px;--grid-line-subdivision-color: #222;--mafs-red: #f11d0e;--mafs-orange: #f14e0e;--mafs-yellow: #ffe44a;--mafs-green: #15e272;--mafs-blue: #58a6ff;--mafs-indigo: #7c58ff;--mafs-violet: #ae58ff;--mafs-pink: #ee00ab}.MafsView text{fill:var(--mafs-fg);cursor:default}.MafsView path{stroke:var(--mafs-fg)}.MafsView:focus-visible{border-radius:5px;outline:3px solid #58a6ff}@supports not selector(:focus-visible){.MafsView:focus{border-radius:5px;outline:3px solid #58a6ff}}.mafs-shadow{paint-order:stroke;stroke-width:3px;stroke:var(--mafs-bg);stroke-opacity:.75;stroke-linejoin:round}.mafs-movable-point{cursor:grab;touch-action:none}.mafs-movable-point-dragging{cursor:grabbing}.mafs-movable-point:focus{outline:0}.mafs-movable-point *{fill:none;stroke:none}.mafs-movable-point-hitbox{fill:transparent}.mafs-movable-point-focus{stroke:var(--movable-point-color);stroke-width:2;stroke-opacity:0;fill:none;transition:stroke-opacity .2s ease}.mafs-movable-point-ring{fill:var(--movable-point-color);fill-opacity:.25;stroke:none;transition:r .2s ease}.mafs-movable-point-point{fill:var(--movable-point-color);transition:r .2s ease}.mafs-movable-point:hover .mafs-movable-point-point,.mafs-movable-point:focus-visible .mafs-movable-point-point{r:calc(var(--movable-point-ring-size) - 2px)}.mafs-movable-point:hover .mafs-movable-point-ring,.mafs-movable-point:focus-visible .mafs-movable-point-ring{r:calc(var(--movable-point-ring-size) + 3px)}.mafs-movable-point.mafs-movable-point-dragging .mafs-movable-point-ring{r:var(--movable-point-ring-size)}.mafs-movable-point:focus-visible .mafs-movable-point-focus{stroke-opacity:1}body dialog#folio-lab-dialog[open]{width:min(950px,95vw);max-width:95vw;max-height:92vh;max-height:92dvh;overflow:auto;padding:0;border-radius:28px;text-align:left;color:#14263e;background:linear-gradient(125deg,#fff9e8ed,#f6fbffdd 48%,#ddebffe6);border:1px solid #fffd;box-shadow:var(--rim,0 16px 64px #182f5440);font-variant-numeric:tabular-nums}#folio-lab-dialog>div:first-child{padding:clamp(16px,3vw,28px)}#folio-lab-dialog .lab-top,.terminal-top,.terminal-bottom{display:flex;align-items:center;gap:10px}#folio-lab-dialog .lab-top{margin:0 0 18px}#folio-lab-dialog .lab-top>div,.terminal-top b{margin-right:auto}#folio-lab-dialog .lab-top span,.terminal-top b,#beta-panel .beta-lab-label{font-size:11px;letter-spacing:.1em;font-weight:700;color:#475973}#folio-lab-dialog h2{margin:4px 0 0;color:inherit;letter-spacing:-.04em;font-size:clamp(23px,3vw,31px);line-height:1.12}#folio-lab-dialog button,#beta-panel .beta-experiments button,body main button.lab-entry{appearance:none;min-height:40px;padding:8px 12px;border:0;background:var(--control-glass,#ffffff82);border-radius:14px;box-shadow:var(--pearl,inset 0 1px 1px #fff,0 2px 5px #21355220);color:#183658;font-size:14px;font-weight:650;line-height:1.25}#folio-lab-dialog button:hover,body main button.lab-entry:hover{background-color:#fffb}#folio-lab-dialog button[aria-pressed=true]{background:#214fb1;color:#fff;box-shadow:none}#folio-lab-dialog :is(.lab-close,.terminal-top button){border-radius:50%;width:40px;flex:none;padding:0;font:400 25px/1 system-ui}#folio-lab-dialog .lab-body{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(14px,2.1vw,24px)}#folio-lab-dialog :is(.lab-stage,.lab-desk){margin:0;padding:0;border:none;box-shadow:none;background:none;display:flex;flex-direction:column;justify-content:space-between;gap:14px}#folio-lab-dialog .lab-stage{justify-content:center;background:radial-gradient(ellipse at center,#fff,#ffffff65);border-radius:21px;box-shadow:inset 0 0 0 1px #fff9;padding:14px 0;gap:8px}#folio-lab-dialog .lab-plot{width:100%;height:clamp(270px,39vw,348px);overflow:hidden}#folio-lab-dialog .MafsView{--mafs-bg:transparent;--mafs-fg:#172b42}#folio-lab-dialog .MafsView>svg{width:100%;height:100%;display:block}#folio-lab-dialog .lab-wave .lab-plot{height:102px}#folio-lab-dialog .lab-key,.lab-equations,.lab-values{display:flex;align-items:center;gap:8px}#folio-lab-dialog .lab-key{font-size:12px;justify-content:center;gap:14px;color:#485974}.lab-key b{color:#245ccb}.lab-key b+b{color:#b23712}.lab-key>*:before{content:"";display:inline-block;width:15px;margin-right:5px;vertical-align:middle;border-top:2px solid}.lab-key span:before{border-top-style:dashed}#folio-lab-dialog .lab-caption,#folio-lab-dialog p.lab-note{font-size:14px;line-height:1.45;margin:0;color:#344b65}#folio-lab-dialog .lab-caption{text-align:center;padding:0 9px}#folio-lab-dialog .lab-main{font-weight:750;font-size:31px;line-height:1.15;letter-spacing:-.03em}#folio-lab-dialog .lab-main span{font-weight:500;color:#344b65}#folio-lab-dialog .lab-value{flex:1;text-align:center;border-radius:16px;background:#ffffff8c;padding:10px 3px;color:var(--hue)}#folio-lab-dialog .lab-value span{font-size:13px;font-weight:600}#folio-lab-dialog .lab-value strong{display:block;margin-top:4px;font-size:clamp(16px,2.25vw,21px);letter-spacing:-.03em}#folio-lab-dialog .lab-slider{display:grid;grid-template-columns:1fr auto;align-items:center;margin:0;font-size:14px;font-weight:650;color:var(--hue)}#folio-lab-dialog .lab-slider input{grid-column:1/-1;width:100%;height:30px;padding:0;margin:0;accent-color:var(--hue);background:none;box-shadow:none;border:0;appearance:auto;cursor:pointer}#folio-lab-dialog .lab-choices{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}#folio-lab-dialog .lab-choices button{padding:6px 2px;font-size:13px}#folio-lab-dialog .lab-equations{justify-content:space-around;font-size:15px;font-weight:650;padding:12px 0;border-block:1px solid #344b6522}#folio-lab-dialog .lab-equations span:first-child{color:#245ccb}#folio-lab-dialog .lab-equations span+span{color:#aa3714}body dialog#folio-lab-dialog[open].is-terminal{width:min(500px,94vw);background:linear-gradient(125deg,#112931fa,#0c181efc);color:#e4fff5;border:1px solid #93eec659;border-radius:23px;box-shadow:0 24px 88px #06182969}#folio-lab-dialog.is-terminal>.glass-rim{display:none}#folio-lab-dialog .terminal-top b,#folio-lab-dialog .terminal-screen i{color:#88f8c7}#folio-lab-dialog .terminal-screen{position:relative;margin:13px 0 20px;padding:21px 0;min-height:240px;white-space:pre-wrap;font:500 clamp(14px,3.9vw,17px)/1.85 ui-monospace,monospace;border-block:1px solid #b2fadc22}#folio-lab-dialog .terminal-screen i{font-style:normal;animation:lab-cursor 1s steps(1) infinite}#folio-lab-dialog .terminal-screen img{position:absolute;right:0;bottom:12px;border-radius:17px;transform:rotate(6deg);width:62px;height:62px}@keyframes lab-cursor{50%{opacity:.12}}@media(prefers-reduced-motion:reduce){#folio-lab-dialog .terminal-screen i{animation:none}}#folio-lab-dialog.is-terminal button{color:#def7f1;background:#fff1;box-shadow:none}#folio-lab-dialog.is-terminal button:hover{background:#fff2}#folio-lab-dialog .terminal-bottom button:last-child{margin-left:auto;color:#0c211c;background:#9df6cd}#folio-lab-dialog .lab-sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}#beta-panel .beta-experiments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:15px}#beta-panel .beta-lab-label{grid-column:1/-1;margin-top:5px}#beta-panel .beta-experiments button{background:var(--control-glass),#cfe5ff59;font-size:14px;padding-inline:5px}#beta-panel .beta-experiments button[data-try=grades],#beta-panel .beta-experiments button[data-try=teacher]{background:#15292f;color:#aff5d5;box-shadow:none}body main button.lab-entry{margin:4px 8px 12px 0;color:#173d82}@media(max-width:740px){#folio-lab-dialog .lab-body{grid-template-columns:minmax(0,1fr)}#folio-lab-dialog .lab-stage{padding:10px 0}#folio-lab-dialog .lab-plot{height:clamp(215px,60vw,300px)}#folio-lab-dialog .lab-top span{font-size:10px;letter-spacing:.04em}#folio-lab-dialog .lab-top{gap:6px;margin-bottom:12px}#folio-lab-dialog .lab-desk{gap:10px}}@media(max-width:450px){#folio-lab-dialog .terminal-bottom{gap:6px}#folio-lab-dialog .terminal-bottom button{font-size:13px;padding:8px 6px}#folio-lab-dialog .lab-choices button{font-size:12px}#folio-lab-dialog .lab-equations{font-size:13px}#folio-lab-dialog .lab-value strong{font-size:15px}#folio-lab-dialog .lab-caption{font-size:13px}}@media(prefers-reduced-transparency:reduce){body dialog#folio-lab-dialog[open]{background:#f1f7ff}}
+</style><style>/* The course picker and lesson tiles share the clear student glass. */
+body:not(.island) main .math-directory .math-tile,
+body:not(.island) #math-course-sheet .math-choice{
+  appearance:none;-webkit-appearance:none;box-sizing:border-box;text-align:left;color:#142844;
+  background:var(--specular),var(--clear-pane);
+  border-radius:20px;border:1px solid transparent;
+  box-shadow:var(--ipad-float,var(--tile-shadow));
+  -webkit-backdrop-filter:saturate(117%);backdrop-filter:saturate(117%)
+}
+.math-heading,.math-actions,.math-directory .math-tile:not(details),.math-directory summary,
+#math-course-sheet .math-choice{display:flex;align-items:center;gap:14px}
+.math-heading,.math-actions{justify-content:space-between}
+.math-heading{margin-bottom:19px}
+.math-heading h2{font-size:clamp(23px,3.6vw,32px);line-height:1.13;letter-spacing:-.04em}
+.math-directory small,#math-course-sheet small{display:block;color:#394e69;font-size:14px;margin-top:5px;font-weight:450;line-height:1.35}
+body:not(.island) main .math-directory #math-course-button{
+  flex:none;display:grid;grid-template-columns:1fr auto;gap:1px 16px;
+  padding:9px 15px;min-height:48px;border-radius:17px;background:var(--control-glass);box-shadow:var(--pearl)
+}
+#math-course-button span:first-child{font-size:12px;font-weight:500;color:#354d66}
+#math-course-button b{grid-column:1;font-size:16px}
+#math-course-button span:last-child{grid-column:2;grid-row:1/3;font-size:20px;line-height:1;align-self:center;transform:translateY(-3px)}
+.math-actions{margin:20px 0 14px;flex-wrap:wrap}
+.math-actions h3{font-size:20px;letter-spacing:-.025em}
+.math-lessons{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.math-lesson{padding:15px 20px;min-height:76px;width:100%}
+.math-lesson b,.exact-group b{font-size:16px;letter-spacing:-.02em;line-height:1.24}
+.math-index{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:14px;font-variant-numeric:tabular-nums;color:#1e4989;background:var(--control-glass);box-shadow:var(--pearl);font-weight:700}
+.math-next{font-size:24px;line-height:1;font-weight:400;color:#385477;margin-left:auto}
+.math-directory .workbook-entry.line{margin-top:16px;padding:16px 20px}
+.math-directory .math-source{padding:10px 0;text-align:center;font-size:12px}
+body:not(.island) main .math-directory .circle-entry{
+  width:100%;padding:11px 20px;gap:20px;border-radius:23px;
+  background:var(--specular),linear-gradient(116deg,#95d8ffab,#b9d6ff66 50%,#89aaff85);
+  box-shadow:var(--ipad-float,var(--rim))
+}
+.circle-entry svg{flex:none}
+.circle-entry b{font-size:clamp(20px,3vw,25px);letter-spacing:-.035em;line-height:1.15}
+.math-directory .circle-entry small{color:#213e66}
+.circle-open{flex:none;margin-left:auto;border-radius:50px;color:#fff;background:#174ba3;font-size:15px;font-weight:650;padding:12px 18px}
+.circle-open span{margin-left:3px}
+body:not(.island) main .box button.lab-entry{background:var(--control-glass),#689eff50;padding:11px 15px;box-shadow:var(--pearl)}
+.math-directory .exact-group{margin:10px 0}
+.math-directory .exact-group summary{list-style:none;cursor:pointer;padding:17px 20px}
+.math-directory .exact-group summary::-webkit-details-marker{display:none}
+.exact-group[open] .math-next{transform:rotate(90deg)}
+.math-directory .trig-basics{margin:0 18px;padding:12px 0}
+.math-directory .trig-basics td{padding:0}
+.math-directory .trig-basics td button{display:block;min-height:46px;width:100%;color:#163e83;font-size:inherit;border-radius:10px}
+.math-directory .trig-basics td button:hover{background:#ffffff55}
+body:not(.island) dialog#math-course-sheet[open]{
+  width:min(420px,92vw);max-height:88vh;max-height:88dvh;padding:22px;overflow:auto;box-sizing:border-box;text-align:left;
+  border:1px solid #ffffff80;border-radius:28px;
+  background:var(--specular),var(--clear-sheet);
+  box-shadow:var(--ipad-edge,var(--pearl)),0 22px 55px -16px #162e566b
+}
+#math-course-sheet h2{font-size:25px;letter-spacing:-.03em}
+#math-course-sheet p{margin:6px 0 18px;font-size:14px;color:#30465f}
+#math-course-sheet .math-close{background:var(--control-glass);border-radius:50%;width:38px;height:38px;font:400 24px/1 system-ui;box-shadow:var(--pearl)}
+body:not(.island) #math-course-sheet .math-choice{width:100%;padding:14px 16px;margin-top:10px;justify-content:space-between;background:var(--control-glass);box-shadow:var(--pearl);border-radius:16px}
+#math-course-sheet .math-choice b{font-size:17px}
+#math-course-sheet .math-choice small{font-size:13px;margin-top:3px}
+#math-course-sheet .math-check{flex:none;display:grid;place-items:center;width:23px;height:23px;border:1px solid #30466055;border-radius:50%;font-weight:700}
+body:not(.island) #math-course-sheet .math-choice[aria-pressed=true]{background-color:#679aff40;border-color:#14479566}
+#math-course-sheet [aria-pressed=true] .math-check{color:white;background:#154d9d}
+@media(hover:hover){
+  body:not(.island) main .math-directory button.math-tile:hover,body:not(.island) #math-course-sheet .math-choice:hover{background-color:#ffffff36}
+}
+@media(max-width:675px){
+  .math-lesson{min-height:74px;padding:13px 14px}
+  .math-heading{gap:9px}
+  body:not(.island) main .math-directory #math-course-button{gap:2px 8px;padding:9px 11px}
+  body:not(.island) main .math-directory .circle-entry{padding:14px 12px;gap:10px}
+  .circle-entry svg{width:54px;height:54px}
+  .circle-open{font-size:14px;padding:9px 12px}
+  .math-directory .circle-entry small{font-size:13px}
+  .math-directory .trig-basics{margin-inline:9px}
+  .math-directory .exact-group summary{padding:14px}
+}
+@media(max-width:420px){
+  .circle-open span{display:none}
+  .circle-entry b{font-size:18px}
+  .math-heading h2{overflow-wrap:anywhere}
+}
+@media(prefers-reduced-transparency:reduce){
+  body:not(.island) main .math-directory .circle-entry{background:#d5e7ff}
+}
 </style></head>
 <body><svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs><symbol id="sym-Settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="sym-Mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol><symbol id="sym-CalendarDays" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></symbol><symbol id="sym-Layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol><symbol id="sym-LibraryBig" viewBox="0 0 24 24"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></symbol><symbol id="sym-BookOpenText" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M16 12h2"/><path d="M16 8h2"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/><path d="M6 12h2"/><path d="M6 8h2"/></symbol><symbol id="sym-NotebookTabs" viewBox="0 0 24 24"><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M15 2v20"/><path d="M15 7h5"/><path d="M15 12h5"/><path d="M15 17h5"/></symbol><symbol id="sym-Zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol><symbol id="sym-Boxes" viewBox="0 0 24 24"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"/><path d="m7 16.5-4.74-2.85"/><path d="m7 16.5 5-3"/><path d="M7 16.5v5.17"/><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"/><path d="m17 16.5-5-3"/><path d="m17 16.5 4.74-2.85"/><path d="M17 16.5v5.17"/><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"/><path d="M12 8 7.26 5.15"/><path d="m12 8 4.74-2.85"/><path d="M12 13.5V8"/></symbol><symbol id="sym-ListChecks" viewBox="0 0 24 24"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></symbol><symbol id="sym-Archive" viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></symbol><symbol id="sym-Map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></symbol><symbol id="sym-Compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></symbol><symbol id="sym-ChartNoAxesCombined" viewBox="0 0 24 24"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></symbol><symbol id="sym-Clock3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></symbol><symbol id="sym-Flame" viewBox="0 0 24 24"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></symbol><symbol id="sym-ChevronRight" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol><symbol id="sym-ChevronLeft" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol><symbol id="sym-ChevronsRight" viewBox="0 0 24 24"><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></symbol><symbol id="sym-ChevronsLeft" viewBox="0 0 24 24"><path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/></symbol><symbol id="sym-ArrowRight" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="sym-ArrowLeft" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol><symbol id="sym-House" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="sym-PanelTopOpen" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="m15 14-3 3-3-3"/></symbol><symbol id="sym-ArrowUpRight" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol><symbol id="sym-Command" viewBox="0 0 24 24"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></symbol><symbol id="sym-AudioLines" viewBox="0 0 24 24"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></symbol><symbol id="sym-RotateCcw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="sym-Headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol><symbol id="sym-FileText" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol><symbol id="sym-Info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol><symbol id="sym-Signal" viewBox="0 0 24 24"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 4v16"/></symbol><symbol id="sym-ScanLine" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></symbol><symbol id="sym-Crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/></symbol><symbol id="sym-Target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="sym-FolderOpen" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol><symbol id="sym-BookOpen" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol><symbol id="sym-SquareStack" viewBox="0 0 24 24"><path d="M4 10c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h4c1.1 0 2 .9 2 2"/><path d="M10 16c-1.1 0-2-.9-2-2v-4c0-1.1.9-2 2-2h4c1.1 0 2 .9 2 2"/><rect width="8" height="8" x="14" y="14" rx="2"/></symbol><symbol id="sym-Fingerprint" viewBox="0 0 24 24"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></symbol><symbol id="sym-CircleCheck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="sym-X" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="sym-Menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol><symbol id="sym-Search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol><symbol id="sym-Hexagon" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></symbol><symbol id="sym-Telescope" viewBox="0 0 24 24"><path d="m10.065 12.493-6.18 1.318a.934.934 0 0 1-1.108-.702l-.537-2.15a1.07 1.07 0 0 1 .691-1.265l13.504-4.44"/><path d="m13.56 11.747 4.332-.924"/><path d="m16 21-3.105-6.21"/><path d="M16.485 5.94a2 2 0 0 1 1.455-2.425l1.09-.272a1 1 0 0 1 1.212.727l1.515 6.06a1 1 0 0 1-.727 1.213l-1.09.272a2 2 0 0 1-2.425-1.455z"/><path d="m6.158 8.633 1.114 4.456"/><path d="m8 21 3.105-6.21"/><circle cx="12" cy="13" r="2"/></symbol><symbol id="sym-GraduationCap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol><symbol id="sym-CircleHelp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol><symbol id="sym-Laptop" viewBox="0 0 24 24"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/></symbol><symbol id="sym-Atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"/><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"/></symbol><symbol id="sym-Calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></symbol><symbol id="sym-BookA" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="m8 13 4-7 4 7"/><path d="M9.1 11h5.7"/></symbol><symbol id="sym-FlaskConical" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></symbol><symbol id="sym-Languages" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol><symbol id="sym-ReceiptText" viewBox="0 0 24 24"><path d="M13 16H8"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></symbol><symbol id="sym-Sigma" viewBox="0 0 24 24"><path d="M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2"/></symbol><symbol id="sym-Radio" viewBox="0 0 24 24"><path d="M16.247 7.761a6 6 0 0 1 0 8.478"/><path d="M19.075 4.933a10 10 0 0 1 0 14.134"/><path d="M4.925 19.067a10 10 0 0 1 0-14.134"/><path d="M7.753 16.239a6 6 0 0 1 0-8.478"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="sym-TowerControl" viewBox="0 0 24 24"><path d="M18.2 12.27 20 6H4l1.8 6.27a1 1 0 0 0 .95.73h10.5a1 1 0 0 0 .96-.73Z"/><path d="M8 13v9"/><path d="M16 22v-9"/><path d="m9 6 1 7"/><path d="m15 6-1 7"/><path d="M12 6V2"/><path d="M13 2h-2"/></symbol><symbol id="sym-Pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol><symbol id="sym-BadgeCheck" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="sym-Octagon" viewBox="0 0 24 24"><path d="M2.586 16.726A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2h6.624a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586z"/></symbol><symbol id="sym-AlertTriangle" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol></defs></svg><!-- ISC License
 
@@ -3007,11 +3114,11 @@ SOFTWARE.
 <textarea id="feedback-note" name="message" rows="3" maxlength="1000" placeholder="I’d love more practice with…" oninput="document.getElementById('fbcount').textContent=this.value.length+' / 1000'"></textarea>
 <div class="line"><small>Leave a rating, a note, or both.</small><button type="submit" class="primary">Copy feedback</button></div>
 <div id="fbstatus" role="status" aria-live="polite"></div><textarea readonly hidden id="beta-copy" aria-label="Feedback to copy"></textarea></div></form>
-</section><footer><div class="footer-links"><button class="muted" onclick="openBetaLab()">Beta lab</button> · <button class="muted" onclick="bookingJoke()">What’s new</button> · <button class="muted" onclick="openReview()">Beta feedback</button></div><span>@imnotRaven and her codex · 2026</span><button type="button" class="folio-version" aria-haspopup="dialog" aria-controls="release-log"
-     onclick="document.getElementById('release-log').showModal()">Folio v2.0.0</button></footer><dialog></dialog><dialog id="release-log" aria-labelledby="release-title">
+</section><footer><div class="footer-links"><button class="muted" onclick="openBetaLab()">Beta lab</button> · <button class="muted" onclick="document.getElementById('release-log').showModal()">What’s new</button> · <button class="muted" onclick="openReview()">Beta feedback</button></div><span>@imnotRaven and her codex · 2026</span><button type="button" class="folio-version" aria-haspopup="dialog" aria-controls="release-log"
+     onclick="document.getElementById('release-log').showModal()">Folio v2.0.0 · Beta e43600c</button></footer><dialog></dialog><dialog id="release-log" aria-labelledby="release-title">
     <div class="line"><h2 id="release-title">Version history</h2>
     <form method="dialog"><button type="submit" aria-label="Close version history">×</button></form></div>
-    <ol><li><b>v2.0.0</b><p>Add Exam Rescue, finals practice, seasonal themes, G10 maths tracks, expanded English and test prep, and a live content editor.</p></li><li><b>v1.5.0</b><p>Switch to the unofficial Arknights theme for subject maps, daily missions and high-resolution streak cards.</p></li><li><b>v1.4.0</b><p>Read passages alongside all 36 Chinese questions and practise in rounds of 3–5.</p></li><li><b>v1.3.0</b><p>CMS G10 added 15 practice questions and a searchable glossary.</p></li><li><b>v1.2.0</b><p>More practice questions, rotating review sets and links to official past papers.</p></li><li><b>v1.1.0</b><p>Track your study streak, share a daily recap and send feedback.</p></li><li><b>v1.0.0</b><p>Folio launched with lessons and daily review across subjects.</p></li></ol></dialog><dialog id="folio-share" aria-labelledby="share-title"></dialog><script>const editingSite=false;
+    <ol><li><b>Beta e43600c</b><p>Maths now groups topics by lesson, with one exact values table and a unit circle shortcut. Familiar schedules a review in 7 days. Confident has its own row.<br>Fixed · Maths lesson cards and the course picker now use the glass theme.</p></li><li><b>v2.0.0</b><p>Add Exam Rescue, finals practice, seasonal themes, G10 maths tracks, expanded English and test prep, and a live content editor.</p></li><li><b>v1.5.0</b><p>Switch to the unofficial Arknights theme for subject maps, daily missions and high-resolution streak cards.</p></li><li><b>v1.4.0</b><p>Read passages alongside all 36 Chinese questions and practise in rounds of 3–5.</p></li><li><b>v1.3.0</b><p>CMS G10 added 15 practice questions and a searchable glossary.</p></li><li><b>v1.2.0</b><p>More practice questions, rotating review sets and links to official past papers.</p></li><li><b>v1.1.0</b><p>Track your study streak, share a daily recap and send feedback.</p></li><li><b>v1.0.0</b><p>Folio launched with lessons and daily review across subjects.</p></li></ol></dialog><dialog id="folio-share" aria-labelledby="share-title"></dialog><script>const editingSite=false;
 const names=['语文','Mathematics','English','Writing archive','Economics','Physics','Computer Science','Chemistry','IELTS','TOEFL','SAT']
 const courses=['文学阅读','G10 Mathematics · Lectures 1–10','Literature & writing','Writing skills','G10 · IB SL · IB HL','AP Physics 1','CMS G10 · Python','AP Chemistry','Academic','iBT','Digital SAT']
 const raw=`项脊轩志 · 睹物思人|归有光用一间书斋串起几代人的往事。读到“然余居于此，多可喜，亦多可悲”时，回看前文的修葺之乐，再看后文的家族变迁。书斋还是那间书斋，出入其中的人却渐渐离去。|祖母拿来象笏，寄望孙儿有朝一日也能用上它。这个动作把家族的期望落在一件可以握在手里的器物上。|结尾写枇杷树“今已亭亭如盖矣”。如果删去“今已”二字，表达效果有什么变化？|“今”把视线拉回眼前，与“吾妻死之年”遥相照应。“已”透出忽然发觉岁月流逝的感慨。树冠愈繁茂，妻子离世的时间就显得愈长。删去二字仍能写出树的形态，却削弱了从往事回到当下的时间落差。
@@ -3302,6 +3409,117 @@ function applyCourses(definitions){
 }
 
 
+// Keep the card list intact for scheduling and practice. Only group the lesson directory.
+function mathTopics(list){
+  const ratios=list.filter(c=>c.specialAngle!=null)
+  return list.filter(c=>c.specialAngle==null||c===ratios[0])
+}
+function mathCourseDialog(){
+  const dialog=document.createElement('dialog')
+  dialog.id='math-course-sheet'
+  dialog.setAttribute('aria-labelledby','math-course-title')
+  const notes=['Smaller steps through the Standard topics.','Regular practice across all ten lessons.','Advanced practice with textbook extensions.']
+  dialog.innerHTML=`<div class="line"><h2 id="math-course-title">Course</h2>
+    <button type="button" class="math-close" aria-label="Close" onclick="this.closest('dialog').close()">×</button></div>
+    <p>Also used for daily review and Quick 5.</p>
+    ${mathCourses.map((level,j)=>`<button class="math-choice" aria-pressed="${level===levelFor(1)}" data-level="${level}">
+      <span><b>${level}</b><small>${notes[j]}</small></span>
+      <span class="math-check" aria-hidden="true">${level===levelFor(1)?'✓':''}</span></button>`).join('')}`
+  dialog.onclick=e=>{
+    const choice=e.target.closest('[data-level]')
+    if(choice){
+      dialog.close()
+      if(choice.dataset.level!==levelFor(1)){
+        mathTrack(choice.dataset.level)
+        document.getElementById('math-course-button')?.focus({preventScroll:true})
+      }
+    }else if(e.target===dialog){
+      const r=dialog.getBoundingClientRect()
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()
+    }
+  }
+  dialog.onclose=()=>dialog.remove()
+  document.body.append(dialog)
+  dialog.showModal()
+  dialog.querySelector('[aria-pressed=true]').focus({preventScroll:true})
+}
+function unitCircleTile(){
+  return `<button type="button" class="math-tile circle-entry" onclick="window.FolioLab.open('circle')" aria-haspopup="dialog">
+    <svg viewBox="0 0 88 88" width="82" height="82" aria-hidden="true" fill="none" stroke-linecap="round" stroke-width="2">
+      <circle cx="44" cy="44" r="35" fill="#ffffff70" stroke="#255dbb"/>
+      <path d="M2 44h84M44 2v84" stroke="#254880" opacity=".52" stroke-width="1.4"/>
+      <path d="M44 44h24.75V19.25Z" fill="#699ffe48"/>
+      <path d="M44 44h24.75" stroke="#c35325" stroke-width="3"/>
+      <path d="M68.75 44V19.25" stroke="#205fc9" stroke-width="3"/>
+      <path d="M44 44l24.75-24.75M55 44a11 11 0 0 0-3.22-7.78" stroke="#142d52"/>
+      <circle cx="68.75" cy="19.25" r="5.3" stroke="white" fill="#205fc9"/>
+    </svg>
+    <span><b>Interactive unit circle</b><small>Drag the point to see sin, cos and tan.</small></span>
+    <span class="circle-open">Open <span aria-hidden="true">↗</span></span>
+  </button>`
+}
+function mathDirectory(units,index,list){
+  const title=u=>esc(u.replace(/^L\d+ · /,''))
+  const topics=mathTopics(current)
+  const workbook=current.filter(c=>c.workbook)
+  const angles=current.filter(c=>c.specialAngle!=null)
+  const lessons=units.slice(1)
+  const count=practiceBatch(current).length
+  const heading=index?title(units[index]):'Mathematics'
+  const subtitle=index?'Lesson '+index+' · '+topics.length+' topics':'G10 · '+lessons.length+' lessons'
+  const directory=()=>`<div class="math-lessons">${lessons.map((u,i)=>{
+    const items=list.filter(c=>c.u===u)
+    const done=items.filter(mastered).length
+    return `<button class="math-tile math-lesson" onclick="subject(1,${i+1})">
+      <span class="math-index">${String(i+1).padStart(2,'0')}</span>
+      <span><b>${title(u)}</b><small>${mathTopics(items).length} topics${done?' · '+done+'/'+items.length+' mastered':''}</small></span>
+      <span class="math-next" aria-hidden="true">›</span>
+    </button>`
+  }).join('')}</div>`
+  const topicRows=()=>topics.map(c=>{
+    if(c.specialAngle==null)return rows([c])
+    return `<details class="math-tile exact-group">
+      <summary><span><b>Exact values · sin, cos &amp; tan</b><small>Special angles · ${angles.filter(mastered).length} / ${angles.length} mastered</small></span>
+      <span class="math-next" aria-hidden="true">›</span></summary>
+      ${mathExactTable()}
+    </details>`
+  }).join('')
+  page(1,`<div class="wrap math-directory" lang="en">
+    <button class="back" onclick="${index?'subject(1)':'learn()'}">‹ ${index?'Mathematics':'Subjects'}</button>
+    <div class="math-heading"><div><h2>${heading}</h2><small>${subtitle}</small></div>
+      <button class="math-tile" id="math-course-button" aria-haspopup="dialog" onclick="mathCourseDialog()"><span>Course</span><b>${levelFor(1)}</b><span aria-hidden="true">⌄</span></button>
+    </div>
+    ${!index||angles.length?unitCircleTile():''}
+    <div class="line math-actions">
+      <h3>${index?'Topics':'Lessons'}</h3>
+      <div class="bank-buttons">${current.length>5?'<button class="soft" onclick="start(current,\'subject\')">Practice all</button>':''}
+      <button class="primary" onclick="start(practiceBatch(current),'subject')" ${count?'':'disabled'}>Practice ${count}</button></div>
+    </div>
+    ${index?topicRows():directory()}
+    ${!index?'<button class="math-tile workbook-entry line" onclick="mathWorkbook()"><b>Workbook 1</b><span>Browse homework ›</span></button>':''}
+    ${index&&workbook.length?`<div class="workbook-practice line"><div><b>Honors practice</b><small>Workbook 1 · HW 13–19 · Folio originals</small></div>
+      <button class="soft" onclick="start(practiceBatch(current.filter(c=>c.workbook)),'subject')">Practice ${Math.min(5,workbook.length)} →</button></div>`:''}
+    <small class="math-source">G10 Math Team · Pilot Edition. Exercises and answers by Folio.</small>
+  </div>`)
+}
+function mathExactTable(){
+  function cell(angle,key){
+    const card=current.find(c=>c.specialAngle===angle.deg&&c.ratio===key)
+    const value=angleText(angle[key])
+    if(!card)return value
+    return `<button type="button" onclick="lesson(current[${current.indexOf(card)}].id)" aria-label="Study ${key} ${angle.deg} degrees">${value}</button>`
+  }
+  return `<section class="trig-basics">
+    <div class="line"><p>Tap a value to study it.</p><button class="soft" onclick="practiceAngles()">Practice 5 →</button></div>
+    <table aria-label="Exact values of sine, cosine and tangent">
+      <thead><tr><th scope="col">Rad</th><th scope="col">Degrees</th><th scope="col">sin</th><th scope="col">cos</th><th scope="col">tan</th></tr></thead>
+      <tbody>${specialAngles.map(a=>`<tr><th scope="row">${angleText(a.rad)}</th><td>${a.deg}°</td>${['sin','cos','tan'].map(key=>`<td>${cell(a,key)}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table>
+    <p>For sin, divide √0, √1, √2, √3 and √4 by 2. Reverse the order for cos.</p>
+    <p>tan θ = sin θ / cos θ. At ${angleText("π/2")}, cos θ is zero, so tan θ is undefined.</p>
+  </section>`
+}
+
 function mathLectures(units,index){
   const basics=index&&current.some(c=>c.specialAngle!=null)
   const workbook=index?current.filter(c=>c.workbook):[]
@@ -3339,7 +3557,7 @@ function specialAngleReview(){
     <div class="line"><h3>Special angles</h3>
       <button class="soft" onclick="practiceAngles()">Practice 5 →</button>
     </div>
-    ${labEntry({s:1,u:"Trigonometry"})}<table aria-label="Exact values of sine, cosine and tangent">
+    <table aria-label="Exact values of sine, cosine and tangent">
       <thead><tr><th scope="col">Rad</th><th scope="col">Degrees</th><th scope="col">sin</th><th scope="col">cos</th><th scope="col">tan</th></tr></thead>
       <tbody>${specialAngles.map(a=>`<tr><th scope="row">${angleText(a.rad)}</th><td>${a.deg}°</td><td>${angleText(a.sin)}</td><td>${angleText(a.cos)}</td><td>${angleText(a.tan)}</td></tr>`).join('')}</tbody>
     </table>
@@ -3649,6 +3867,7 @@ function subject(i,f=0){
  const types=['All types','Definition','Short answer','10 marks']
  current=list.filter(c=>(!unit||c.u===units[unit])&&(!kind||(c.k||'Short answer')===types[kind]))
  const modes=i===6?`<div class="level-bar"><div><b>Semester 1 · ${cmsCards.length} new cards</b><small style="display:block">Folio originals based on the class topic list.</small></div><button class="paper-link" onclick="cmsRound()">Mix 5 new cards →</button></div>`:''
+ if(i===1&&!island)return mathDirectory(units,unit,list)
  const unitsNav=i===1?mathLectures(units,unit):econ&&econLevel()==='G10'?econUnitMenu(units,unit,kind):tabsFor(units,unit,j=>'subject('+i+','+(kind*100+j)+')')
  const typeNav=econ?tabsFor(types,kind,j=>'subject(4,'+(j*100+unit)+')'):''
  const count=practiceBatch(current).length
@@ -4181,7 +4400,7 @@ function finishLesson(c){let next=current[current.indexOf(c)+1];page(1,`<div cla
 function start(list,o='home'){if(!list.length)return;origin=o;queue=list.slice();pos=combo=correct=0;question()}
 function leave(){if(origin==='workbook')return mathWorkbook();if(origin==='finals')return window.openFinals()||home();if(origin==='rescue')return rescue.open();if(island&&origin==='stage')return routeMap(...activeStage);if(origin==='home'||origin==='daily')home();else if(origin==='errors')errors();else if(origin==='lesson')lesson(db.last);else subject(sub,filter)}
 function draft(i,v){let id=queue[pos].id;db.drafts[id]??=[];db.drafts[id][i]=v;save()}
-function question(){let c=queue[pos];if(window.saPractice?.expired(c))return home();if(!c){if(island)return report();if(queue.length&&queue.every(x=>x.s===0)){page(1,`<div class="box center wrap"><h2>本轮复习完成</h2>${roundSticker(correct,pos,true)}<p>已掌握 ${correct} / ${pos} ${queue.some(x=>x.saRound||x.saId)?"张卡片":"篇"}</p>${nextDailyButton()}<button class="soft" onclick="leave()">返回</button><button class="soft" onclick="showRecap()">今日打卡图</button>${correct<pos?'<button onclick="errors()">查看错题</button>':''}</div>`);return}page(origin==='errors'?3:origin==='home'||origin==='daily'?0:sub>=8&&sub<=10?2:1,`<div class="box center wrap"><span class="pill">Session complete</span>${roundSticker(correct,pos)}<h2>Confident on ${correct} / ${pos} cards</h2><p class="muted">${pos===correct?'Perfect round! See you next time.':'Revisit  '+(pos-correct)+' in Mistakes.'}</p>${nextDailyButton()}<button class="soft" onclick="leave()">Back to ${origin==='workbook'?'Workbook':origin==='finals'?'Finals Sprint':origin==='rescue'?'Exam Rescue':origin==='home'||origin==='daily'?'Today':origin==='errors'?'Mistakes':origin==='lesson'?'lesson':'lessons'}</button><button class="soft" onclick="showRecap()">Today’s streak card</button>${correct<pos?'<button class="blue" onclick="errors()">See mistakes</button>':''}</div>`);return}
+function question(){let c=queue[pos];if(window.saPractice?.expired(c))return home();if(!c){if(island)return report();if(queue.length&&queue.every(x=>x.s===0)){page(1,`<div class="box center wrap"><h2>本轮复习完成</h2>${roundSticker(correct,pos,true)}<p>答对 ${correct} / ${pos} ${queue.some(x=>x.saRound||x.saId)?"张卡片":"篇"}</p>${nextDailyButton()}<button class="soft" onclick="leave()">返回</button><button class="soft" onclick="showRecap()">今日打卡图</button>${correct<pos?'<button onclick="errors()">查看错题</button>':''}</div>`);return}page(origin==='errors'?3:origin==='home'||origin==='daily'?0:sub>=8&&sub<=10?2:1,`<div class="box center wrap"><span class="pill">Session complete</span>${roundSticker(correct,pos)}<h2>${correct} / ${pos} correct</h2><p class="muted">${pos===correct?'Perfect round! See you next time.':'Revisit  '+(pos-correct)+' in Mistakes.'}</p>${nextDailyButton()}<button class="soft" onclick="leave()">Back to ${origin==='workbook'?'Workbook':origin==='finals'?'Finals Sprint':origin==='rescue'?'Exam Rescue':origin==='home'||origin==='daily'?'Today':origin==='errors'?'Mistakes':origin==='lesson'?'lesson':'lessons'}</button><button class="soft" onclick="showRecap()">Today’s streak card</button>${correct<pos?'<button class="blue" onclick="errors()">See mistakes</button>':''}</div>`);return}
 let essay=Array.isArray(c.a),fields=essay?parts:[''],hint=['Define the central concept.','Sketch on paper. Note the axes, curves and equilibrium points here.','Trace each step from cause to effect.','Address the exact wording of the question.']
 page(origin==='errors'?3:origin==='home'||origin==='daily'?0:sub>=8&&sub<=10?2:1,`<div class="wrap" lang="${c.s===0?'zh-CN':'en'}"><div class="line"><button onclick="askExit()">‹ ${c.s===0?"退出练习":"Exit"}</button><span>${pos+1} / ${queue.length}</span><span class="pill">${icon(17,16)} ${c.s===0?'连对':'Streak'} ${combo}</span></div><div class="track"><div style="width:${100*(pos+1)/queue.length}%"></div></div><div class="box pop"><div class="flex">${badge(c.s)}<div>${names[c.s]} · ${c.u}<small style="display:block">${c.k||c.t}${levelLabel(c)}${c.bank?(c.s===0?' · 原创练习':' · Folio original'):''}</small></div></div>${c.audio?'<button class="soft" onclick="listen()">Play audio</button><div id="speech"></div>':''}${window.saPractice?.material(c)||''}${reading(c)}${c.cms?'<div class="answer">'+cardText(c,c.q)+'</div>':c.s===6?'<h3>Predict the output or follow the code comment.</h3><pre>'+cardText(c,c.q)+'</pre>':'<h2>'+cardText(c,c.q)+'</h2>'}${window.FolioTools?.pad(c.s===0)||''}<div id="write-area" hidden>${fields.map((t,i)=>`<label>${t}<textarea aria-label="${t||(c.s===0?'我的答案':'My answer')}" placeholder="${c.s===0?'先写出观点，再用原文细节说明理由。':essay?hint[i]:c.k?'Write the definition from memory…':'Think it through or type your answer here…'}" oninput="draft(${i},this.value)">${esc(db.drafts[c.id]?.[i]||'')}</textarea></label>`).join('')}</div><div id="result">${recallActions(c,essay)}</div></div>${window.saPractice?.tools(c)||''}</div>`)}
 function writeLabel(c,open){
@@ -4214,16 +4433,23 @@ function mastered(c){
   return !r.bad && (r.mastered===true || r.lv>0)
 }
 function studied(c){return mastered(c)||Number.isFinite(R(c).due)}
-function reviewDays(n){return [1,3,null][n]}
+const reviewChoices=[
+  {en:'Again',cn:'忘了',days:1},
+  {en:'Unsure',cn:'模糊',days:3},
+  {en:'Familiar',cn:'熟悉',days:7},
+  {en:'Confident',cn:'掌握',days:null}
+]
+function reviewDays(n){return reviewChoices[n].days}
 function reviewLabel(c,n){
-  if(n===2)return c.s===0?'不再复习':'No more reviews'
   const days=reviewDays(n)
+  if(days===null)return c.s===0?'不再复习':'No more reviews'
   return c.s===0?days+' 天后':days+(days===1?' day':' days')
 }
 function reviewRecord(r,n,d){
-  const record={first:r.first??d,lastPractice:d,bad:n!==2}
-  if(n===2)record.mastered=true
-  else record.due=d+reviewDays(n)
+  const days=reviewDays(n)
+  const record={first:r.first??d,lastPractice:d,bad:n<2}
+  if(days===null)record.mastered=true
+  else record.due=d+days
   return record
 }
 function drillPicks(list){
@@ -4232,11 +4458,11 @@ function drillPicks(list){
 }
 
 function reveal(){let c=queue[pos],essay=Array.isArray(c.a)
-$('#result').innerHTML=`<div class="pop">${model(c)}${labEntry(c)}${essay?'<h3>Self-check</h3>'+['I used accurate, relevant terms.','I labelled axes, curves and key points.','I used my diagram to explain each change.','I addressed the conditions in the question.'].map(t=>'<label><input type="checkbox"> '+t+'</label>').join(''):'<p class="muted">'+(c.s===0?'对照参考答案，检查观点、文本依据和表达效果。':c.k?'Check the key ideas above. Equivalent wording is fine.':'How well did you remember it?')+'</p>'}<div class="ratings">${(c.s===0?['忘了','模糊','掌握']:['Again','Unsure','Confident']).map((t,i)=>`<button onclick="rate(${i})">${t}<small>${reviewLabel(c,i)}</small></button>`).join('')}</div></div>`;$('#result').scrollIntoView({behavior:'smooth',block:'nearest'})}
+$('#result').innerHTML=`<div class="pop">${model(c)}${labEntry(c)}${essay?'<h3>Self-check</h3>'+['I used accurate, relevant terms.','I labelled axes, curves and key points.','I used my diagram to explain each change.','I addressed the conditions in the question.'].map(t=>'<label><input type="checkbox"> '+t+'</label>').join(''):'<p class="muted">'+(c.s===0?'对照参考答案，检查观点、文本依据和表达效果。':c.k?'Check the key ideas above. Equivalent wording is fine.':'How well did you remember it?')+'</p>'}<div class="ratings">${reviewChoices.map((choice,i)=>`<button onclick="rate(${i})">${c.s===0?choice.cn:choice.en}<small>${reviewLabel(c,i)}</small></button>`).join('')}</div></div>`;$('#result').scrollIntoView({behavior:'smooth',block:'nearest'})}
 function rate(n){let c=queue[pos],r=R(c),d=day();rescue.record(c,d);
 db.r[c.id]=reviewRecord(r,n,d)
-if(n===2){correct++;combo++}else combo=0
-db.days[d]=(db.days[d]||0)+1;delete db.drafts[c.id];if(island)adjustFocus(n);save();pos++;question();if(pos>=queue.length){if(correct!==pos||!window.folioSignal?.("perfect"))window.folioSignal?.("round")}else if(n===0)window.folioSignal?.("wrong")}
+if(n>=2){correct++;combo++}else combo=0
+db.days[d]=(db.days[d]||0)+1;delete db.drafts[c.id];if(island)adjustFocus(Math.min(n,2));save();pos++;question();if(pos>=queue.length){if(correct!==pos||!window.folioSignal?.("perfect"))window.folioSignal?.("round")}else if(n===0)window.folioSignal?.("wrong")}
 home()
 let round,score,idx
 function shuffle(xs){let a=xs.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -4613,7 +4839,7 @@ function showDrawer(k,title,html){
 }
 function focusInfo(){
  showDrawer('SANITY  /  PRTS','理智记录',`<div class="bigdata">${power()}<small> / 135</small></div><div class="energy"><i style="width:${power()/1.35}%"></i></div>
- <p>每日从 135 点开始。选「掌握」恢复 3 点，「模糊」不变，「忘了」扣 5 点。完成当日复习计划再恢复 20 点，上限 135。</p><p>理智为零也可以继续复习。只是医疗部建议您先去喝杯水。</p>`)
+ <p>每日从 135 点开始。选「熟悉」或「掌握」恢复 3 点，「模糊」不变，「忘了」扣 5 点。完成当日复习计划再恢复 20 点，上限 135。</p><p>理智为零也可以继续复习。只是医疗部建议您先去喝杯水。</p>`)
 }
 function mail(){
  showDrawer('INBOX  /  01','博士，欢迎回来。',`<p>今天有 ${plan().length} 道题待复习。每轮 3～5 题，错题会归入 Archives。要练某个知识点，打开 Terminal，点选地图上的关卡。</p><p>两种界面共用此浏览器中的学习进度。点击右上角「普通版」可以切换界面。</p><button class="launch" onclick="drawer.close();routeMap()">进入终端 ${sym('ChevronsRight')}</button>`)
@@ -4682,7 +4908,7 @@ function baseInfo(){
 }
 function archiveOps(){
  if(pending().length)return errors()
- showDrawer('ARCHIVES  /  00','暂无错题','<p>选择「忘了」或「模糊」的题会在这里等您。重新答题并选择「掌握」即可移出。</p><button class="launch" onclick="drawer.close();bonus()">随机演练 5 题 →</button>')
+ showDrawer('ARCHIVES  /  00','暂无错题','<p>选择「忘了」或「模糊」的题会在这里等您。重新答题并选择「熟悉」或「掌握」即可移出。</p><button class="launch" onclick="drawer.close();bonus()">随机演练 5 题 →</button>')
 }
 function navDeck(){
  showDrawer('FOLIO  /  NAVIGATION','快速导航',`<div class="jump">${[['终端','routeMap()'],['学科编队','subjects(false)'],['自主学习','subjects(true)'],['每日复习','missions()'],['错题档案','archiveOps()'],['词条检索','glossary()'],['学习数据','baseInfo()'],['复习设置','settings()']].map(([s,fn])=>`<button onclick="drawer.close();${fn}">${s} ↗</button>`).join('')}</div>`)
@@ -4764,7 +4990,7 @@ function askExit(){
 function report(){
  const next=origin==='stage'&&activeStage[1]+1<chapters(activeStage[0]).length
  const cont=origin==='daily'&&plan().length
- panel('results','Results',`<div class="report"><small class="kicker">OPERATION COMPLETE</small><h1>行动结束</h1>${roundSticker(correct,pos,true)}<div class="resultNum">${correct}<span> / ${pos} 掌握</span></div><p>${correct===pos?'博士，全数掌握。今天的理智很充足。':'已将 '+(pos-correct)+' 道题放入错题档案。'} &nbsp; 理智 ${power()} / 135</p>
+ panel('results','Results',`<div class="report"><small class="kicker">OPERATION COMPLETE</small><h1>行动结束</h1>${roundSticker(correct,pos,true)}<div class="resultNum">${correct}<span> / ${pos} 答对</span></div><p>${correct===pos?'博士，全部答对。今天的理智很充足。':'已将 '+(pos-correct)+' 道题放入错题档案。'} &nbsp; 理智 ${power()} / 135</p>
  <div class="resultActions"><button class="launch" onclick="${next?'routeMap(activeStage[0],activeStage[1]+1)':cont?`start(dailyBatch(),'daily')`:'leave()'}">${next?'下一关':cont?'下一轮':'返回'} ${sym('ChevronsRight')}</button>
  ${pos>correct?'<button class="read" onclick="archiveOps()">错题档案</button>':''}<button class="read" onclick="showRecap()">打卡分享</button></div></div>`)
 }
@@ -4792,7 +5018,7 @@ function reviewSetup(){
  showPanel('SYSTEM  /  SETTINGS','复习设置',`
  <label class="quota">每科每日新题<select aria-label="每科每日新题">${[3,4,5].map(n=>'<option '+(n===db.n?'selected':'')+'>'+n+'</option>').join('')}</select></label>
  <div class="preferences">${names.map((t,i)=>i===3?'':`<label><input type="checkbox" value="${i}" ${db.subjects.includes(i)?'checked':''}> ${labels[i]}</label>`).join('')}</div>
- ${folioPrefs()}<p class="setup-note">每轮 3–5 题，优先复习到期题。「忘了」1 天后复习，「模糊」3 天后复习，「掌握」不再安排复习。</p>
+ ${folioPrefs()}<p class="setup-note">每轮 3–5 题，优先复习到期题。「忘了」1 天后复习，「模糊」3 天后复习，「熟悉」7 天后复习，「掌握」不再安排复习。</p>
  <div role="alert" class="setup-alert"></div>
  <button class="primary" onclick="saveSetup()">保存设置</button>`)
 }
@@ -5297,7 +5523,7 @@ function createGlassRenderer(onLoss,onRestore){
 function enableGlass(){
   const reduced=window.matchMedia('(prefers-reduced-transparency: reduce)')
   const quiet=window.matchMedia('(prefers-reduced-motion: reduce)')
-  const selector='body:not(.island)>header,main .sa-promo,main .bank-tools,main .grid .card,main .box,main .row,main .g10-math,main .paper-group,main .fs-feature,main .fs-grid article,#feedback-section .panel,dialog[open]:not(#transfer)'
+  const selector='body:not(.island)>header,main .sa-promo,main .bank-tools,main .grid .card,main .box,main .row,main .g10-math,main .math-tile,main .paper-group,main .fs-feature,main .fs-grid article,#feedback-section .panel,dialog[open]:not(#transfer)'
   const records=new Map()
   let render,observer,resize,frame,scrollTimer,hovered,light,active=false
   const standardLight=[0.58,-0.82]
@@ -5511,7 +5737,7 @@ async function sendReview(ev){
     status.textContent='Choose a rating or write a comment first.'
     return
   }
-  const message=['Folio Beta · ce0231d',rating?rating+' / 5':'',note].filter(Boolean).join('\n')
+  const message=['Folio Beta · e43600c',rating?rating+' / 5':'',note].filter(Boolean).join('\n')
   try{
     await navigator.clipboard.writeText(message)
     status.textContent='Copied! Paste it into the beta group chat.'
